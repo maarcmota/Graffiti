@@ -1,7 +1,7 @@
 {
   "dependencies": {
     "com.ivanmurzak.unity.mcp": {
-      "version": "1.17.0",
+      "version": "2.0.0",
       "depth": 0,
       "source": "registry",
       "dependencies": {
@@ -9,6 +9,12 @@
         "com.unity.modules.uielements": "1.0.0"
       },
       "url": "https://package.openupm.com"
+    },
+    "com.meenphie.commons.profiles": {
+      "version": "file:com.meenphie.commons.profiles@aec9c6adf095",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {}
     },
     "com.unity.ai.navigation": {
       "version": "2.0.16",

@@ -53,9 +53,21 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8603520802919603779, guid: eb1a926df449dec44b3babf9fa845a73, type: 3}
+      propertyPath: Editor_Tabs1
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8603520802919603779, guid: eb1a926df449dec44b3babf9fa845a73, type: 3}
+      propertyPath: Editor_Tabs2
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8603520802919603779, guid: eb1a926df449dec44b3babf9fa845a73, type: 3}
       propertyPath: m_Projectile.UseConstant
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8603520802919603779, guid: eb1a926df449dec44b3babf9fa845a73, type: 3}
+      propertyPath: m_HitEffect.ConstantValue
+      value: 
+      objectReference: {fileID: 100010, guid: 645413a00f7bd0242bbd6d0e5eb6f439, type: 3}
     - target: {fileID: 8603520802919603779, guid: eb1a926df449dec44b3babf9fa845a73, type: 3}
       propertyPath: m_Projectile.ConstantValue
       value: 

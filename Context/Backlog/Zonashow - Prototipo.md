@@ -14,6 +14,20 @@ Com base no GDD, o protótipo será um **vertical slice de uma missão de aproxi
 ## 1. Fase pequena e completa
 
 - [ ] Criar um mapa linear ou semiaberto.
+    - ~~ Blockout meshes: ~
+        - Smart UV Project
+    - Tool para coliders
+        - Gerar collider, pegar do misfitz
+        - Fisica da porta
+    - Triplanar Material (cheap, no transition)
+        - (bool) Choose axis to be aplied
+        - Implement paint 3d on Triplanar (cor final = mistura(base triplanar, grafite, alpha do grafite).)
+    - Tools para arrays
+        Array
+        Array curve
+        Random Transform
+    - Design a Level (Play GTA 6 To have ideas)
+
 - [ ] Definir cerca de três formas de acesso.
     - Criar entrada frontal.
     - Criar entrada traseira.
