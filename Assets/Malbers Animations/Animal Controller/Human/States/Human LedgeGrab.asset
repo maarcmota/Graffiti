@@ -136,7 +136,7 @@ MonoBehaviour:
     Variable: {fileID: 0}
   automatic:
     UseConstant: 1
-    ConstantValue: 0
+    ConstantValue: 1
     Variable: {fileID: 0}
   automaticByState:
   - {fileID: 11400000, guid: 975403cc10f8cec46a3caa6ed4e3d6c5, type: 2}
@@ -148,10 +148,10 @@ MonoBehaviour:
     UseConstant: 1
     ConstantValue: 1
     Variable: {fileID: 0}
-  wallDistance: 0.3
-  WallFrontAngle: 30
+  wallDistance: 0.5
+  WallFrontAngle: 10
   MinTerrainAngle: 45
-  ForwardLength: 0.75
+  ForwardLength: 1
   WallChecker: 0
   HitTransform: LedgeHit
   profiles:

@@ -213,7 +213,7 @@ MonoBehaviour:
   Surface: {fileID: 13400000, guid: f0ca59673c9e3c24185551bc54962834, type: 2}
   automatic:
     UseConstant: 1
-    ConstantValue: 0
+    ConstantValue: 1
     Variable: {fileID: 0}
   DisableMainCollider:
     UseConstant: 1
@@ -229,8 +229,8 @@ MonoBehaviour:
     Variable: {fileID: 0}
   ClimbChest: {x: 0, y: 1.4, z: 0}
   ClimbHip: {x: 0, y: 0.96, z: 0}
-  ClimbRayLength: 1
-  SprintClimbRayLength: 1.22
+  ClimbRayLength: 2
+  SprintClimbRayLength: 2
   automaticByState: []
   ClimbRayLengthOverride:
   - state: {fileID: 11400000, guid: 7e364e53b77644c47aa3abdaa2e2c08c, type: 2}
@@ -240,15 +240,15 @@ MonoBehaviour:
     length: 1
     sprintLength: 1.2
   DisablePivotChest: 1
-  m_rayRadius: 0.1
-  WallDistance: 0.25
+  m_rayRadius: 0.3
+  WallDistance: 0.75
   StartWallDistance: -0.4
   AlignSmoothness: 10
   GroundDistance: 1.6
   InnerCorner: 0.5
   InnerCornerLerp: 5
   OuterCornerSpeed: 3
-  ExitSlope: 30
+  ExitSlope: 14.3
   HitTransform: ClimbHit
   UseLedgeDetection: 0
   LedgeTag: ClimbEdge
