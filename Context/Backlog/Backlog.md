@@ -120,7 +120,7 @@
 
 - [ ] Missão - fazer lista das missões no purref
 - [ ] Missão - esquematizar também as missoes de prologo, romance e final do game em um bloco
-- [ ] Missão - Capitulo um e Capitulo dois. divididos pelo consumismio
+- [ ] Missão - Capitulo um e Capitulo dois. divididos pelo inicio do romance / personagem recuperar o coração dele.
 - [ ] Missão - Zonashow headquarters // Giorgio gta 6 Garagem etc
 - [ ] Cutscene - Planejar 10 minutos de cutscene 3D in-game. Incluir no planejamento das missões.
     Cutscene de prologo com creditos. | Nome do jogo, Produtora, Publisher, Desenvolvedores etc.

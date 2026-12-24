@@ -100,6 +100,11 @@
 - Unity MCP skill documentation is in `.claude\skills\` (`SKILL.md` files).
 - The multiplayer chat example has its README at `Assets\Multiplayer-Chat-using-Netcode-for-Gameobjects-with-Unity-main\README.md`.
 
+### Checklist prioritization
+
+- Prioritize checklist items implicitly through their order (most important at the top, least important at the bottom, within each category when categorized).
+- Keep priority hidden: do not add explicit priority labels/tags (such as `[P0]`–`[P3]`, High/Medium/Low) or priority legends, and preserve the plain `- [ ]` checklist format.
+
 ## Maintenance
 
 - Never delete files or folders inside `Context\`. Their contents may be updated, but the files themselves must be preserved; if a document seems obsolete, keep it rather than deleting it.
