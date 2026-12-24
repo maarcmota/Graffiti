@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56b25f29a516be640bf854a416bdad45, type: 3}
+  m_Name: Hit Default Bullet
+  m_EditorClassIdentifier: 
+  surfaceEffects:
+  - surface: {fileID: 11400000, guid: c8ce73d23689ded4896fa46752388cb5, type: 2}
+    effect:
+      UseConstant: 1
+      ConstantValue: {fileID: 5045248067593814183, guid: b80f7dcd95d05984192604462583f8cd, type: 3}
+      Variable: {fileID: 0}
+  - surface: {fileID: 11400000, guid: eefdba6901f549f41b4f0ed1778c976d, type: 2}
+    effect:
+      UseConstant: 1
+      ConstantValue: {fileID: 1091566395842728, guid: 3808c1b504047c045b0832a5c50e853d, type: 3}
+      Variable: {fileID: 0}
+  - surface: {fileID: 11400000, guid: 7a35c606c19dbfa40a8e2589a207a84c, type: 2}
+    effect:
+      UseConstant: 1
+      ConstantValue: {fileID: 1091566395842728, guid: 303ce868792931e4eb5e0bdca19d1cd8, type: 3}
+      Variable: {fileID: 0}
+  - surface: {fileID: 11400000, guid: 6baced71b36abab489dfc025342374b4, type: 2}
+    effect:
+      UseConstant: 1
+      ConstantValue: {fileID: 1091566395842728, guid: 303ce868792931e4eb5e0bdca19d1cd8, type: 3}
+      Variable: {fileID: 0}

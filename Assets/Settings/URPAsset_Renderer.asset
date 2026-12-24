@@ -1,5 +1,18 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-6930829872905747066
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82cc51333f0afc04b8921b8a6d8e77d1, type: 3}
+  m_Name: URPEnableDepthNormals
+  m_EditorClassIdentifier: Assembly-CSharp::UnityEngine.Rendering.Universal.URP_EnableDepthNormals
+  m_Active: 1
 --- !u!114 &-3932624179220401535
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -47,6 +60,7 @@ MonoBehaviour:
   m_RendererFeatures:
   - {fileID: -3932624179220401535}
   - {fileID: 985027878255874471}
+  - {fileID: -6930829872905747066}
   m_RendererFeatureMap: 81b2741a25836cc9a7514ce9a285ab0dl
   xrSystemData: {fileID: 11400000, guid: 60e1133243b97e347b653163a8c01b64, type: 2}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}

@@ -1,94 +1,118 @@
 using System.Collections;
-using MalbersAnimations;
-using MalbersAnimations.Weapons;
 using PaintIn3D;
 using UnityEngine;
+using ZsCharacterController;
+using ZsCharacterController.Weapons;
 
-/// <summary>Initializes the PaintBall bow and prepares its projectile immediately before firing.</summary>
+/// <summary>Hooks equipped PaintBall bows (start or collected) and restores projectile painting before firing.</summary>
 [DefaultExecutionOrder(1000)]
 [DisallowMultipleComponent]
 public sealed class PaintBallBowStartup : MonoBehaviour
 {
+    private MWeaponManager weaponManager;
     private MBow configuredBow;
 
     private void Start()
     {
-        var weaponManager = GetComponent<MWeaponManager>();
-        if (!TryInitializeBow(weaponManager, out var bow))
-        {
-            return;
-        }
-
-        ConfigureBow(bow);
-        StartCoroutine(EnsureBowIsEquipped(weaponManager));
-    }
-
-    private bool TryInitializeBow(MWeaponManager weaponManager, out MBow bow)
-    {
-        bow = null;
-
+        weaponManager = GetComponent<MWeaponManager>();
         if (weaponManager == null)
         {
             Debug.LogError("PaintBallBowStartup requires an MWeaponManager component.", this);
-            return false;
+            return;
         }
 
-        if (weaponManager.StartWeapon == null ||
-            weaponManager.StartWeapon.GetComponent<MBow>() == null)
+        weaponManager.OnEquipWeapon.AddListener(HandleWeaponEquipped);
+
+        if (TryInitializeStartBow(weaponManager, out var bow))
         {
-            Debug.LogError("PaintBallBowStartup requires an MBow StartWeapon.", this);
+            ConfigureBow(bow);
+            StartCoroutine(EnsureBowIsEquipped(weaponManager));
+        }
+        else if (weaponManager.Weapon is MBow activeBow)
+        {
+            ConfigureBow(activeBow);
+        }
+    }
+
+    private bool TryInitializeStartBow(MWeaponManager manager, out MBow bow)
+    {
+        bow = null;
+
+        if (manager.StartWeapon == null || manager.StartWeapon.GetComponent<MBow>() == null)
+        {
             return false;
         }
 
         // The manager schedules its own reset on enable; cancel it before the fallback reset to avoid duplicate bows.
-        weaponManager.CancelInvoke(nameof(MWeaponManager.ResetWeaponManager));
+        manager.CancelInvoke(nameof(MWeaponManager.ResetWeaponManager));
 
-        if (weaponManager.Weapon == null)
+        if (manager.Weapon == null)
         {
-            weaponManager.ResetWeaponManager();
+            manager.ResetWeaponManager();
         }
 
-        bow = weaponManager.Weapon as MBow;
-        if (bow == null)
-        {
-            Debug.LogError("MWeaponManager did not initialize the configured PaintBall bow.", this);
-            return false;
-        }
-
-        return true;
+        bow = manager.Weapon as MBow;
+        return bow != null;
     }
 
-    private IEnumerator EnsureBowIsEquipped(MWeaponManager weaponManager)
+    private IEnumerator EnsureBowIsEquipped(MWeaponManager manager)
     {
-        for (var frame = 0; frame < 10 && weaponManager != null && !weaponManager.WeaponIsActive; frame++)
+        for (var frame = 0; frame < 10 && manager != null && !manager.WeaponIsActive; frame++)
         {
             yield return null;
         }
 
-        if (weaponManager != null && !weaponManager.WeaponIsActive)
+        if (manager != null && !manager.WeaponIsActive)
         {
-            weaponManager.Equip_Fast();
+            manager.Equip_Fast();
         }
 
-        if (weaponManager != null && !weaponManager.WeaponIsActive)
+        if (manager != null && !manager.WeaponIsActive)
         {
             Debug.LogError("MWeaponManager could not equip the PaintBall bow.", this);
         }
     }
 
+    private void HandleWeaponEquipped(GameObject weaponObject)
+    {
+        if (weaponObject == null)
+        {
+            return;
+        }
+
+        var bow = weaponObject.GetComponent<MBow>();
+        if (bow != null)
+        {
+            ConfigureBow(bow);
+        }
+    }
+
     private void ConfigureBow(MBow bow)
     {
+        if (configuredBow == bow)
+        {
+            return;
+        }
+
         if (configuredBow != null)
         {
             configuredBow.OnBeforeFireProjectile.RemoveListener(PreparePaintProjectile);
         }
 
         configuredBow = bow;
-        configuredBow.OnBeforeFireProjectile.AddListener(PreparePaintProjectile);
+        if (configuredBow != null)
+        {
+            configuredBow.OnBeforeFireProjectile.AddListener(PreparePaintProjectile);
+        }
     }
 
     private void OnDestroy()
     {
+        if (weaponManager != null)
+        {
+            weaponManager.OnEquipWeapon.RemoveListener(HandleWeaponEquipped);
+        }
+
         if (configuredBow != null)
         {
             configuredBow.OnBeforeFireProjectile.RemoveListener(PreparePaintProjectile);

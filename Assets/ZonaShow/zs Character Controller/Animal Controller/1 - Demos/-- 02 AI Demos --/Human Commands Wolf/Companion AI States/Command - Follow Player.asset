@@ -1,0 +1,125 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-6052121016320391843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da741777403ecdd49a0cf3078d573cfe, type: 3}
+  m_Name: Am I Hurt
+  m_EditorClassIdentifier: 
+  active: 1
+  Description: 'Am I on the Damage Mode??
+
+    If true then Someone Hit me'
+  DecisionID:
+    UseConstant: 1
+    ConstantValue: 0
+    Variable: {fileID: 0}
+  send: 0
+  interval:
+    UseConstant: 1
+    ConstantValue: 0.2
+    Variable: {fileID: 0}
+  WaitForAllTasks: 0
+  waitForTask: -1
+  checkOn: 0
+  ModeState: 1
+  ModeID: {fileID: 11400000, guid: dc4a14660000080408e7493f81638439, type: 2}
+  Ability:
+    UseConstant: 1
+    ConstantValue: -1
+    Variable: {fileID: 0}
+--- !u!114 &-878221882559456342
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48370dc4108492448ba9f2e85c8dba35, type: 3}
+  m_Name: T_Follow Player
+  m_EditorClassIdentifier: 
+  active: 1
+  Description: 'Set the Player as Target and Follow it
+
+'
+  MessageID:
+    UseConstant: 1
+    ConstantValue: 0
+    Variable: {fileID: 0}
+  UpdateInterval: 0.2
+  WaitForPreviousTask: 0
+  targetType: 0
+  TargetT: {fileID: 11400000, guid: ced9284926e08f7428a4481c4dc84ba6, type: 2}
+  TargetG: {fileID: 0}
+  TargetRG: {fileID: 0}
+  rtype: 1
+  RTIndex:
+    UseConstant: 1
+    ConstantValue: 0
+    Variable: {fileID: 0}
+  RTName:
+    UseConstant: 1
+    ConstantValue: 
+    Variable: {fileID: 0}
+  MoveToTarget: 1
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f83c91fdde426644a94237bb64900ab, type: 3}
+  m_Name: Command - Follow Player
+  m_EditorClassIdentifier: 
+  ID:
+    UseConstant: 1
+    ConstantValue: 0
+    Variable: {fileID: 0}
+  tasks:
+  - {fileID: -878221882559456342}
+  - {fileID: 4776330165420190432}
+  - {fileID: 11400000, guid: 6aa944fea8d6de24cbfb2e555d5fa5f8, type: 2}
+  transitions:
+  - decision: {fileID: -6052121016320391843}
+    trueState: {fileID: 11400000, guid: 0f4df1c521505744d8a1dc1184af364d, type: 2}
+    falseState: {fileID: 0}
+  - decision: {fileID: -5707594851299956587, guid: 1a969d4774437884cb5274919d2340ef,
+      type: 2}
+    trueState: {fileID: 11400000, guid: 286fd8d83a105844881c400498f25fc2, type: 2}
+    falseState: {fileID: 0}
+  GizmoStateColor: {r: 0, g: 1, b: 0.1323154, a: 1}
+  CreateTaskAsset: 1
+  CreateDecisionAsset: 1
+--- !u!114 &4776330165420190432
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e7ff90bf755a7546b05a0df98ad95ce, type: 3}
+  m_Name: T_Default Stance
+  m_EditorClassIdentifier: 
+  active: 1
+  Description: Set the Stance to Default
+  MessageID:
+    UseConstant: 1
+    ConstantValue: 0
+    Variable: {fileID: 0}
+  UpdateInterval: 0.2
+  WaitForPreviousTask: 0
+  affect: 0
+  stance: {fileID: 11400000, guid: c5ca3512012a57d4e81373beacfcd2e7, type: 2}

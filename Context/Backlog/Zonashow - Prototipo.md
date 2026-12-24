@@ -26,8 +26,7 @@ Com base no GDD, o protótipo será um **vertical slice de uma missão de aproxi
         Array
         Array curve
         Random Transform
-    - Design a Level (Play GTA 6 To have ideas)
-
+    [ ] Copiar level galpão GTA 6 
 - [ ] Definir cerca de três formas de acesso.
     - Criar entrada frontal.
     - Criar entrada traseira.
@@ -41,8 +40,10 @@ Com base no GDD, o protótipo será um **vertical slice de uma missão de aproxi
 
 ## 2. Sistema básico de stealth
 
+- [ ] Implementar controle dualshock 5.
 - [ ] Implementar movimentação em primeira ou terceira pessoa.
 - [ ] Implementar agachar.
+- [ ] Implementar deitar.
 - [ ] Implementar movimento silencioso.
 - [ ] Permitir que o jogador se esconda.
 - [ ] Exibir a área de visão dos inimigos.
@@ -53,6 +54,12 @@ Com base no GDD, o protótipo será um **vertical slice de uma missão de aproxi
 - [ ] Criar pelo menos um inimigo que investigue ruídos.
 - [ ] Fazer o inimigo patrulhar e reagir a alertas.
 - [ ] Validar o comportamento descrito na seção 6 de IA do GDD.
+
+
+## 2.1. To include
+
+- [ ] Personagem roupa basica, colocar e tirar cabeça lego.
+- [ ] Implementar estilingue.
 
 ## 3. Mecânica central de graffiti
 
@@ -103,6 +110,9 @@ Para não construir todo o sistema de RPG:
 - [ ] Coletar recursos durante a missão.
 - [ ] Converter recursos em uma pequena recompensa na base.
 - [ ] Validar a progressão descrita na seção 2.1 do GDD.
+
+____________________________
+
 
 ## 7. Mother Base mínima (Zona Show)
 

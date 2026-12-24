@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: a53c4d3510549f247a3eb195a42e8ea3
+timeCreated: 1527881302
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 79902
+  packageName: Horse Animset Pro (Riding System)
+  packageVersion: 4.4.4c
+  assetPath: Assets/Malbers Animations/Common/Scripts/Scriptables/Examples/Int Example.asset
+  uploadId: 667313

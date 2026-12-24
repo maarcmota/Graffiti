@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &4193497529440799117
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 307415971734037614, guid: 2c789e0ca7cd54549b743bd0a89a4d48,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 307415971734037614, guid: 2c789e0ca7cd54549b743bd0a89a4d48,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 307415971734037614, guid: 2c789e0ca7cd54549b743bd0a89a4d48,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 307415971734037614, guid: 2c789e0ca7cd54549b743bd0a89a4d48,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 307415971734037614, guid: 2c789e0ca7cd54549b743bd0a89a4d48,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 307415971734037614, guid: 2c789e0ca7cd54549b743bd0a89a4d48,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 307415971734037614, guid: 2c789e0ca7cd54549b743bd0a89a4d48,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 307415971734037614, guid: 2c789e0ca7cd54549b743bd0a89a4d48,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 307415971734037614, guid: 2c789e0ca7cd54549b743bd0a89a4d48,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 307415971734037614, guid: 2c789e0ca7cd54549b743bd0a89a4d48,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 307415971734037614, guid: 2c789e0ca7cd54549b743bd0a89a4d48,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 308937815825933360, guid: 2c789e0ca7cd54549b743bd0a89a4d48,
+        type: 3}
+      propertyPath: m_Name
+      value: Spear LH
+      objectReference: {fileID: 0}
+    - target: {fileID: 423090592741083258, guid: 2c789e0ca7cd54549b743bd0a89a4d48,
+        type: 3}
+      propertyPath: rightHand
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 423090592741083258, guid: 2c789e0ca7cd54549b743bd0a89a4d48,
+        type: 3}
+      propertyPath: Editor_Tabs1
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 423090592741083258, guid: 2c789e0ca7cd54549b743bd0a89a4d48,
+        type: 3}
+      propertyPath: Editor_Tabs2
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 423090592741083258, guid: 2c789e0ca7cd54549b743bd0a89a4d48,
+        type: 3}
+      propertyPath: OnEquiped.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 423090592741083258, guid: 2c789e0ca7cd54549b743bd0a89a4d48,
+        type: 3}
+      propertyPath: OnEquiped.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 423090592741083258, guid: 2c789e0ca7cd54549b743bd0a89a4d48,
+        type: 3}
+      propertyPath: OnEquiped.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 11400000, guid: bb27da17f12a5854bb9320fda901740e,
+        type: 2}
+    - target: {fileID: 423090592741083258, guid: 2c789e0ca7cd54549b743bd0a89a4d48,
+        type: 3}
+      propertyPath: OnEquiped.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 423090592741083258, guid: 2c789e0ca7cd54549b743bd0a89a4d48,
+        type: 3}
+      propertyPath: OnEquiped.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: Invoke
+      objectReference: {fileID: 0}
+    - target: {fileID: 423090592741083258, guid: 2c789e0ca7cd54549b743bd0a89a4d48,
+        type: 3}
+      propertyPath: OnEquiped.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: ZsCharacterController.Events.MEvent, ZonaShow.ZsCharacterController
+      objectReference: {fileID: 0}
+    - target: {fileID: 423090592741083258, guid: 2c789e0ca7cd54549b743bd0a89a4d48,
+        type: 3}
+      propertyPath: OnEquiped.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 11400000, guid: d85ae5eeb653a764eac69041c3bf542a,
+        type: 2}
+    - target: {fileID: 423090592741083258, guid: 2c789e0ca7cd54549b743bd0a89a4d48,
+        type: 3}
+      propertyPath: OnEquiped.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: ZsCharacterController.IDs, ZonaShow.ZsCharacterController
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2c789e0ca7cd54549b743bd0a89a4d48, type: 3}

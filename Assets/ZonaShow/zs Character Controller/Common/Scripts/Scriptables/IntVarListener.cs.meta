@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: fc76fa7104764e04880a9e4f28ae2ac2
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {fileID: 2800000, guid: 70f5b2286649f3340a36e83bba2ca797, type: 3}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 79902
+  packageName: Horse Animset Pro (Riding System)
+  packageVersion: 4.4.4c
+  assetPath: Assets/Malbers Animations/Common/Scripts/Scriptables/IntVarListener.cs
+  uploadId: 667313

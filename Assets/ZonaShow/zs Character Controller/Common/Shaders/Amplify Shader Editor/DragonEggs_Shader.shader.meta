@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: c7d7d52b328af4f48864fef44d1cf405
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 79902
+  packageName: Horse Animset Pro (Riding System)
+  packageVersion: 4.4.4c
+  assetPath: Assets/Malbers Animations/Common/Shaders/DragonEggs_Shader.shader
+  uploadId: 667313

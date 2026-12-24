@@ -1,0 +1,27 @@
+{
+    "name":  "ZonaShow.ZsCharacterController.Cinemachine",
+    "rootNamespace":  "",
+    "references":  [
+                       "GUID:4307f53044263cf4b835bd812fc161a4",
+                       "GUID:6464e053af182f84289faff1848c601f"
+                   ],
+    "includePlatforms":  [
+
+                         ],
+    "excludePlatforms":  [
+
+                         ],
+    "allowUnsafeCode":  false,
+    "overrideReferences":  false,
+    "precompiledReferences":  [
+
+                              ],
+    "autoReferenced":  true,
+    "defineConstraints":  [
+
+                          ],
+    "versionDefines":  [
+
+                       ],
+    "noEngineReferences":  false
+}

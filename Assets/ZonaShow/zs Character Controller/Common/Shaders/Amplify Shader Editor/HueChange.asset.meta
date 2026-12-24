@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 1200faf8591dc3b4e9695a3e925e00e2
+timeCreated: 1525798549
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 79902
+  packageName: Horse Animset Pro (Riding System)
+  packageVersion: 4.4.4c
+  assetPath: Assets/Malbers Animations/Common/Shaders/HueChange.asset
+  uploadId: 667313

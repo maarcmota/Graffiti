@@ -1,0 +1,26 @@
+{
+    "name":  "ZonaShow.ZsCharacterController.Editor",
+    "rootNamespace":  "",
+    "references":  [
+                       "GUID:6464e053af182f84289faff1848c601f"
+                   ],
+    "includePlatforms":  [
+
+                         ],
+    "excludePlatforms":  [
+
+                         ],
+    "allowUnsafeCode":  true,
+    "overrideReferences":  false,
+    "precompiledReferences":  [
+
+                              ],
+    "autoReferenced":  true,
+    "defineConstraints":  [
+
+                          ],
+    "versionDefines":  [
+
+                       ],
+    "noEngineReferences":  false
+}

@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: c0b4910e561b84f40b0b52ec0cc497db
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 79902
+  packageName: Horse Animset Pro (Riding System)
+  packageVersion: 4.4.4c
+  assetPath: Assets/Malbers Animations/Common/Shaders/Golem Shader.shader
+  uploadId: 667313

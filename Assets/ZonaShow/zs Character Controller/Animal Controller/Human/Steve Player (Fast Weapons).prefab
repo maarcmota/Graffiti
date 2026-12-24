@@ -1,0 +1,750 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &5201610721800139972
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 38380242135992867, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 38380242135992867, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 38380242135992867, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 38380242135992867, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 38380242135992867, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 38380242135992867, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 38380242135992867, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 38380242135992867, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 38380242135992867, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 38380242135992867, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 43985004378718040, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: Mode_Tabs1
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 43985004378718040, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: debugModes
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 43985004378718040, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: Editor_Tabs1
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 43985004378718040, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: Editor_Tabs2
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 43985004378718040, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: SelectedMode
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 43985004378718040, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: states_C.Array.data[5].active
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 43985004378718040, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: modes.Array.data[9].SelectedAbilityIndexEditor
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 43985004378718040, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: modes.Array.data[9].Abilities.Array.data[0].MultiplierPosition.ConstantValue
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 43985004378718040, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: modes.Array.data[9].Abilities.Array.data[0].MultiplierRotation.ConstantValue
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 43985004378718040, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: modes.Array.data[9].Abilities.Array.data[1].MultiplierPosition.ConstantValue
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 43985004378718040, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: modes.Array.data[9].Abilities.Array.data[1].MultiplierRotation.ConstantValue
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 43985004378718040, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: modes.Array.data[9].Abilities.Array.data[2].MultiplierPosition.ConstantValue
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 43985004378718040, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: modes.Array.data[9].Abilities.Array.data[2].MultiplierRotation.ConstantValue
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 43985004378718040, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: modes.Array.data[9].Abilities.Array.data[3].MultiplierPosition.ConstantValue
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 43985004378718040, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: modes.Array.data[9].Abilities.Array.data[3].MultiplierRotation.ConstantValue
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 43985004378718040, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: modes.Array.data[9].Abilities.Array.data[4].MultiplierPosition.ConstantValue
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 43985004378718040, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: modes.Array.data[9].Abilities.Array.data[4].MultiplierRotation.ConstantValue
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 43985004378718040, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: modes.Array.data[9].Abilities.Array.data[5].MultiplierPosition.ConstantValue
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 43985004378718040, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: modes.Array.data[9].Abilities.Array.data[5].MultiplierRotation.ConstantValue
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 43985004378718041, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_Name
+      value: Steve Player (Fast Weapons)
+      objectReference: {fileID: 0}
+    - target: {fileID: 43985004378718041, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.size
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[7].name
+      value: LockOn
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[8].name
+      value: LockNextTarget
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[9].name
+      value: Reload
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[10].name
+      value: Grenade
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[11].name
+      value: Strafe
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[12].name
+      value: Fly
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[13].name
+      value: Fly
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[14].name
+      value: Fly
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[15].name
+      value: Fly
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[8].debug
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[7].reference
+      value: 
+      objectReference: {fileID: -7348635160181649274, guid: ed1ee74896e28ab4d86548cb64e4f159,
+        type: 3}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[8].reference
+      value: 
+      objectReference: {fileID: 287735634167404634, guid: ed1ee74896e28ab4d86548cb64e4f159,
+        type: 3}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[9].reference
+      value: 
+      objectReference: {fileID: 4892015257180450062, guid: ed1ee74896e28ab4d86548cb64e4f159,
+        type: 3}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[10].reference
+      value: 
+      objectReference: {fileID: 1070950332018109298, guid: ed1ee74896e28ab4d86548cb64e4f159,
+        type: 3}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[11].reference
+      value: 
+      objectReference: {fileID: -6482020519645991569, guid: ed1ee74896e28ab4d86548cb64e4f159,
+        type: 3}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[12].reference
+      value: 
+      objectReference: {fileID: -4510657376765428836, guid: ed1ee74896e28ab4d86548cb64e4f159,
+        type: 3}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[13].reference
+      value: 
+      objectReference: {fileID: 4321323838714035124, guid: ed1ee74896e28ab4d86548cb64e4f159,
+        type: 3}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[14].reference
+      value: 
+      objectReference: {fileID: 4321323838714035124, guid: ed1ee74896e28ab4d86548cb64e4f159,
+        type: 3}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[15].reference
+      value: 
+      objectReference: {fileID: 4321323838714035124, guid: ed1ee74896e28ab4d86548cb64e4f159,
+        type: 3}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[7].interaction
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[8].interaction
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[9].interaction
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[10].interaction
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[11].interaction
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[12].interaction
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[13].interaction
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[14].interaction
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[15].interaction
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[8].OnInputDown.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[9].OnInputDown.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[10].OnInputDown.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[11].OnInputDown.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[12].OnInputDown.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[8].OnInputV2Value.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[10].OnInputChanged.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[11].OnInputChanged.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[12].OnInputChanged.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[10].OnInputDown.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[11].OnInputDown.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[12].OnInputDown.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[7].OnInputDown.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 5663990510045606193}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[8].OnInputDown.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 5663990510045606193}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[10].OnInputDown.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 7900133648898073758}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[11].OnInputDown.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 7900133648898073758}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[12].OnInputDown.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 7900133648898073758}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[11].OnInputChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[12].OnInputChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[8].OnInputV2Value.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 5663990510045606193}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[10].OnInputChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 7900133648898073758}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[10].OnInputDown.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[11].OnInputChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 5238690515048549276}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[11].OnInputDown.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[12].OnInputChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 7900133648898073758}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[12].OnInputDown.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[7].OnInputDown.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: LockTargetToggle
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[8].OnInputDown.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: LockTargetToggle
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[10].OnInputDown.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Holster_Equip
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[11].OnInputDown.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Holster_Equip
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[12].OnInputDown.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Holster_Equip
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[8].OnInputV2Value.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[10].OnInputChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[11].OnInputChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[12].OnInputChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[8].OnInputV2Value.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Target_Scroll
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[10].OnInputChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Aim_Set
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[11].OnInputChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: set_Strafe
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[12].OnInputChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Aim_Set
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[7].OnInputDown.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ZsCharacterController.Utilities.LockOnTarget, ZonaShow.ZsCharacterController
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[8].OnInputDown.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ZsCharacterController.Utilities.LockOnTarget, ZonaShow.ZsCharacterController
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[10].OnInputDown.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ZsCharacterController.MWeaponManager, ZonaShow.ZsCharacterController
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[11].OnInputDown.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ZsCharacterController.MWeaponManager, ZonaShow.ZsCharacterController
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[12].OnInputDown.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ZsCharacterController.MWeaponManager, ZonaShow.ZsCharacterController
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[8].OnInputV2Value.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ZsCharacterController.Utilities.LockOnTarget, ZonaShow.ZsCharacterController
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[10].OnInputChanged.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ZsCharacterController.MWeaponManager, ZonaShow.ZsCharacterController
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[11].OnInputChanged.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ZsCharacterController.Controller.MAnimal, ZonaShow.ZsCharacterController
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[12].OnInputChanged.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ZsCharacterController.MWeaponManager, ZonaShow.ZsCharacterController
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[10].OnInputDown.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 11400000, guid: c9477330c41799c43a63337aaf87c1eb,
+        type: 2}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[11].OnInputDown.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 11400000, guid: c9477330c41799c43a63337aaf87c1eb,
+        type: 2}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[12].OnInputDown.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 11400000, guid: c9477330c41799c43a63337aaf87c1eb,
+        type: 2}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[12].OnInputChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[10].OnInputDown.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: ZsCharacterController.HolsterID, ZonaShow.ZsCharacterController
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[11].OnInputDown.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: ZsCharacterController.HolsterID, ZonaShow.ZsCharacterController
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[12].OnInputDown.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: ZsCharacterController.HolsterID, ZonaShow.ZsCharacterController
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[10].OnInputChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[11].OnInputChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 662457633798643415, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_MapButtons.Array.data[0].buttons.Array.data[12].OnInputChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 2705885841081536602, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: HolsterTime
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2705885841081536602, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: Editor_Tabs1
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2705885841081536602, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: Editor_Tabs2
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2705885841081536602, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: StoreSelfHolster
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2705885841081536602, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: StoreAfter.ConstantValue
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2705885841081536602, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: m_IgnoreDraw.ConstantValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2705885841081536602, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: holsters.Array.data[0].Weapon
+      value: 
+      objectReference: {fileID: 302472354151661360, guid: 15cfa25f03caa404b9fd6dc3e92295fa,
+        type: 3}
+    - target: {fileID: 2705885841081536602, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: holsters.Array.data[1].Weapon
+      value: 
+      objectReference: {fileID: 269226259427615212, guid: ee7c041bffa60044e8b79e1321505ec7,
+        type: 3}
+    - target: {fileID: 2705885841081536602, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: holsters.Array.data[2].Weapon
+      value: 
+      objectReference: {fileID: 4776089527113506134, guid: 8e73662a62ea38245924cd14e55715ad,
+        type: 3}
+    - target: {fileID: 2705885841081536602, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: holsters.Array.data[0].Input.ConstantValue
+      value: Action1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2705885841081536602, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: holsters.Array.data[1].Input.ConstantValue
+      value: Grenade
+      objectReference: {fileID: 0}
+    - target: {fileID: 2705885841081536602, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      propertyPath: holsters.Array.data[2].Input.ConstantValue
+      value: Action2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 43985004378718041, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1291885976786829942}
+  m_SourcePrefab: {fileID: 100100000, guid: 24bfc671d3d9cd64d9a3a735186eedc9, type: 3}
+--- !u!114 &5238690515048549276 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 43985004378718040, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+    type: 3}
+  m_PrefabInstance: {fileID: 5201610721800139972}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5238690515048549277}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 976b8db597581164cae220a1d4bcc392, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1 &5238690515048549277 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 43985004378718041, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+    type: 3}
+  m_PrefabInstance: {fileID: 5201610721800139972}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1291885976786829942
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5238690515048549277}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a177934d48a4f4b43a88970a722fdf7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pointType: 0
+  m_height: 1.8
+  radius: 0.6
+  slowingDistance: 0
+  center: {x: 0, y: 0, z: 0}
+  m_arriveLookAt: 1
+  m_TargetLimit: 0
+  m_WaitTargeterDistance: 4
+  gizmoColor: {r: 1, g: 0, b: 0, a: 0.4}
+  OnTargetArrived:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &5663990510045606193 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 483393932725650933, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+    type: 3}
+  m_PrefabInstance: {fileID: 5201610721800139972}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98cfb56f1a5728e4b8d2c99344cac215, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &7900133648898073758 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2705885841081536602, guid: 24bfc671d3d9cd64d9a3a735186eedc9,
+    type: 3}
+  m_PrefabInstance: {fileID: 5201610721800139972}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5238690515048549277}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bdad75e160aaea4996997e43775441b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

@@ -1,0 +1,137 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f83c91fdde426644a94237bb64900ab, type: 3}
+  m_Name: ACW Bow Attack
+  m_EditorClassIdentifier: 
+  ID:
+    UseConstant: 1
+    ConstantValue: 0
+    Variable: {fileID: 0}
+  tasks:
+  - {fileID: 1210856403382499961, guid: d6f4d05ab87554a4795f02b29399df7c, type: 2}
+  - {fileID: 5873187726266594735}
+  - {fileID: 142892002813213620}
+  - {fileID: 5113721999917422380}
+  - {fileID: 9002399122284257095}
+  transitions:
+  - decision: {fileID: -9146517405615920704, guid: d6f4d05ab87554a4795f02b29399df7c,
+      type: 2}
+    trueState: {fileID: 0}
+    falseState: {fileID: 11400000, guid: d6f4d05ab87554a4795f02b29399df7c, type: 2}
+  GizmoStateColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  CreateTaskAsset: 1
+  CreateDecisionAsset: 1
+--- !u!114 &142892002813213620
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 618183f614ba6054fa24b54b8efb8287, type: 3}
+  m_Name: Aim to the Head
+  m_EditorClassIdentifier: 
+  active: 1
+  Description: 'Find a child gameObject with the name given on the Target and set
+    it as the Target for the Look At and the Aim Component on the Animal '
+  MessageID:
+    UseConstant: 1
+    ConstantValue: 0
+    Variable: {fileID: 0}
+  UpdateInterval: 0.2
+  WaitForPreviousTask: 1
+  SetAimOn: 0
+  LookAtTargetS: 1
+  LookAtTargetT: 0
+  TargetVar: {fileID: 11400000, guid: ced9284926e08f7428a4481c4dc84ba6, type: 2}
+  UseTag: 0
+  BoneName: Head
+  tag: {fileID: 0}
+  DisableOnExit: 0
+  showTransformVar: 1
+--- !u!114 &5113721999917422380
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3423eefa9e9b1443bc001d9b297fa19, type: 3}
+  m_Name: T_Weapon_Aim
+  m_EditorClassIdentifier: 
+  active: 1
+  Description: 'Use common Methods of the Weapon Manager to play on the '
+  MessageID:
+    UseConstant: 1
+    ConstantValue: 0
+    Variable: {fileID: 0}
+  UpdateInterval: 0.2
+  WaitForPreviousTask: 1
+  near: 0
+  Actions: 4
+  Weapon: {fileID: 0}
+  HolsterID: {fileID: 0}
+  AimValue: 1
+--- !u!114 &5873187726266594735
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3423eefa9e9b1443bc001d9b297fa19, type: 3}
+  m_Name: Draw Bow
+  m_EditorClassIdentifier: 
+  active: 1
+  Description: Draw the Weapon from the Back Holster
+  MessageID:
+    UseConstant: 1
+    ConstantValue: 0
+    Variable: {fileID: 0}
+  UpdateInterval: 0.2
+  WaitForPreviousTask: 0
+  near: 0
+  Actions: 0
+  Weapon: {fileID: 0}
+  HolsterID: {fileID: 11400000, guid: a8d1190ea46f78d4f8e6d544c1b8a19c, type: 2}
+  AimValue: 1
+--- !u!114 &9002399122284257095
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3423eefa9e9b1443bc001d9b297fa19, type: 3}
+  m_Name: T_Weapon_Attack
+  m_EditorClassIdentifier: 
+  active: 1
+  Description: 'Use common Methods of the Weapon Manager to play on the '
+  MessageID:
+    UseConstant: 1
+    ConstantValue: 0
+    Variable: {fileID: 0}
+  UpdateInterval: 1
+  WaitForPreviousTask: 1
+  near: 0
+  Actions: 5
+  Weapon: {fileID: 0}
+  HolsterID: {fileID: 0}
+  AimValue: 1

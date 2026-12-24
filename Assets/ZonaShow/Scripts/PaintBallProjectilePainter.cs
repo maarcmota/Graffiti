@@ -1,8 +1,8 @@
-using MalbersAnimations.Weapons;
 using PaintIn3D;
 using UnityEngine;
+using ZsCharacterController.Weapons;
 
-/// <summary>Forwards Malbers projectile raycast hits to PaintIn3D's hit cache.</summary>
+/// <summary>Forwards ZsCharacterController projectile raycast hits to PaintIn3D's hit cache.</summary>
 [DisallowMultipleComponent]
 public sealed class PaintBallProjectilePainter : MonoBehaviour
 {
@@ -50,7 +50,8 @@ public sealed class PaintBallProjectilePainter : MonoBehaviour
 
         var root = hitCollisions.Root != null ? hitCollisions.Root : gameObject;
         var position = hit.point + hit.normal * hitCollisions.Offset;
-        var rotation = Quaternion.LookRotation(-hit.normal, Vector3.up);
+        var up = Mathf.Abs(Vector3.Dot(hit.normal, Vector3.up)) > 0.99f ? Vector3.forward : Vector3.up;
+        var rotation = Quaternion.LookRotation(-hit.normal, up);
 
         // Reuse PaintIn3D's cache so the decal receives the same filtering and hit handling as other hit sources.
         hitCollisions.HitCache.InvokePoint(

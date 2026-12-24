@@ -278,9 +278,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 257500096753591170}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d3c9e208ca909b14585007a49c926104, type: 3}
+  m_Script: {fileID: 11500000, guid: 5de128ec0f7baf94791cb5101ed2132a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: MalbersAnimations::MalbersAnimations.Weapons.MProjectile
+  m_EditorClassIdentifier: ZonaShow.ZsCharacterController::ZsCharacterController.Weapons.MProjectile
   index: 1
   m_Active:
     UseConstant: 1
@@ -291,7 +291,7 @@ MonoBehaviour:
     ConstantValue:
       serializedVersion: 2
       m_Bits: 4294967295
-    Variable: {fileID: 11400000, guid: f489db1856e43dc47b175dd125135bdc, type: 2}
+    Variable: {fileID: 11400000, guid: 2f6f9d85bd12ba44da92a4eac89c79f1, type: 2}
   Tags: []
   AttackDirection: 0
   triggerInteraction: 1
@@ -326,7 +326,7 @@ MonoBehaviour:
     ConstantValue: 0
     Variable: {fileID: 0}
   statModifier:
-    ID: {fileID: 11400000, guid: d6b3e636d59a6c547a2cad40b69f4432, type: 2}
+    ID: {fileID: 11400000, guid: 0b8ad46898abc1849a22f073d6d64cca, type: 2}
     modify: 3
     MinValue:
       UseConstant: 1

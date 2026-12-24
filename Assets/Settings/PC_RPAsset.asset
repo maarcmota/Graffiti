@@ -61,7 +61,7 @@ MonoBehaviour:
   m_Cascade4Split: {x: 0.022497483, y: 0.05893168, z: 0.12142709}
   m_CascadeBorder: 0.107758604
   m_ShadowDepthBias: 0.1
-  m_ShadowNormalBias: 0.5
+  m_ShadowNormalBias: 4.6
   m_AnyShadowsSupported: 1
   m_SoftShadowsSupported: 1
   m_ConservativeEnclosingSphere: 1

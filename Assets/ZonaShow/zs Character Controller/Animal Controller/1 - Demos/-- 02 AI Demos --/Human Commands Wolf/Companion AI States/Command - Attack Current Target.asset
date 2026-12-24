@@ -1,0 +1,216 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-6761699758924740554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddc0f00c9074d6b47ac76aa95fc5c36d, type: 3}
+  m_Name: T_Play Bark Audio
+  m_EditorClassIdentifier: 
+  active: 1
+  Description: Play Bark
+  MessageID:
+    UseConstant: 1
+    ConstantValue: 0
+    Variable: {fileID: 0}
+  UpdateInterval: 0.2
+  WaitForPreviousTask: 0
+  Clips:
+    UseConstant: 1
+    ConstantValue: {fileID: 8300000, guid: 66920c5cd6d04b84f821a0fdd12e8b5c, type: 3}
+    Variable: {fileID: 0}
+  AudioSource: BrainAudio
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f83c91fdde426644a94237bb64900ab, type: 3}
+  m_Name: Command - Attack Current Target
+  m_EditorClassIdentifier: 
+  ID:
+    UseConstant: 1
+    ConstantValue: 0
+    Variable: {fileID: 0}
+  tasks:
+  - {fileID: 5184083841544283548}
+  - {fileID: 4125226742305141141}
+  - {fileID: -6761699758924740554}
+  - {fileID: 11400000, guid: 6aa944fea8d6de24cbfb2e555d5fa5f8, type: 2}
+  transitions:
+  - decision: {fileID: 6358448696188827996}
+    trueState: {fileID: 0}
+    falseState: {fileID: 11400000, guid: 5003931252ff2f7498b2f2a2128c9463, type: 2}
+  - decision: {fileID: 2780605446903838870}
+    trueState: {fileID: 11400000, guid: e98bf93288daa6a4ab4679c5557e91c2, type: 2}
+    falseState: {fileID: 0}
+  GizmoStateColor: {r: 0, g: 1, b: 0.1323154, a: 1}
+  CreateTaskAsset: 1
+  CreateDecisionAsset: 1
+--- !u!114 &2780605446903838870
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf084b0bf62d59b45bee66028bcebaec, type: 3}
+  m_Name: D_Is Target Death
+  m_EditorClassIdentifier: 
+  active: 1
+  Description: Is an Animal and is death?
+  DecisionID:
+    UseConstant: 1
+    ConstantValue: 0
+    Variable: {fileID: 0}
+  send: 0
+  interval:
+    UseConstant: 1
+    ConstantValue: 0.2
+    Variable: {fileID: 0}
+  WaitForAllTasks: 0
+  waitForTask: -1
+  check: 1
+  StateID: {fileID: 11400000, guid: 3e7e1a70fc5177842880fbf2bc57acb5, type: 2}
+  when: 1
+--- !u!114 &4125226742305141141
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91968c2dd068dd44ab21480745896431, type: 3}
+  m_Name: T_Play Attack
+  m_EditorClassIdentifier: 
+  active: 1
+  Description: Plays a mode on the Animal(Self or the Target)
+  MessageID:
+    UseConstant: 1
+    ConstantValue: 0
+    Variable: {fileID: 0}
+  UpdateInterval: 0.2
+  WaitForPreviousTask: 0
+  modeID: {fileID: 11400000, guid: c80e8551bcfe84a44aed9be03ec0d311, type: 2}
+  AbilityID:
+    UseConstant: 1
+    ConstantValue: -99
+    Variable: {fileID: 0}
+  ModePower:
+    UseConstant: 1
+    ConstantValue: 0
+    Variable: {fileID: 0}
+  near: 1
+  affect: 0
+  Play: 1
+  CoolDown:
+    UseConstant: 1
+    ConstantValue: 1.5
+    Variable: {fileID: 0}
+  ModeAngle: 360
+  lookAtAlign: 1
+  IgnoreFirstCoolDown: 1
+  alignTime: 0.3
+--- !u!114 &5184083841544283548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0851635e5b4d1a42a99933d40177bec, type: 3}
+  m_Name: T_Move to Current Target
+  m_EditorClassIdentifier: 
+  active: 1
+  Description: Type Description Here
+  MessageID:
+    UseConstant: 1
+    ConstantValue: 0
+    Variable: {fileID: 0}
+  UpdateInterval: 0.2
+  WaitForPreviousTask: 0
+  task: 0
+  distance:
+    UseConstant: 1
+    ConstantValue: 10
+    Variable: {fileID: 0}
+  distanceThreshold:
+    UseConstant: 1
+    ConstantValue: 1
+    Variable: {fileID: 0}
+  stoppingDistance:
+    UseConstant: 1
+    ConstantValue: 0.5
+    Variable: {fileID: 0}
+  direction: 0
+  arcsCount: 12
+  LookAtTarget: 1
+  debugColor: {r: 0.5, g: 0.5, b: 0.5, a: 0.25}
+--- !u!114 &6358448696188827996
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87041087ae044424c87dc64432dafa70, type: 3}
+  m_Name: Is Target on Sight
+  m_EditorClassIdentifier: 
+  active: 1
+  Description: Keep Current Target on Sight.
+  DecisionID:
+    UseConstant: 1
+    ConstantValue: 0
+    Variable: {fileID: 0}
+  send: 0
+  interval:
+    UseConstant: 1
+    ConstantValue: 0.3
+    Variable: {fileID: 0}
+  WaitForAllTasks: 0
+  waitForTask: -1
+  LookRange:
+    UseConstant: 1
+    ConstantValue: 50
+    Variable: {fileID: 0}
+  LookAngle: 360
+  lookFor: 6
+  ObstacleLayer:
+    UseConstant: 1
+    ConstantValue:
+      serializedVersion: 2
+      m_Bits: 1
+    Variable: {fileID: 0}
+  AssignTarget: 0
+  MoveToTarget: 0
+  RemoveTarget: 0
+  UnityTag: 
+  GameObjectName: 
+  transform: {fileID: 0}
+  gameObject: {fileID: 0}
+  gameObjectSet: {fileID: 0}
+  tags:
+  - {fileID: 11400000, guid: 109087cac1280ac4eb5c4208b1bbba4e, type: 2}
+  - {fileID: 11400000, guid: a051607f9c67b774a87a14e3f75cc900, type: 2}
+  zoneType: 0
+  AllZones: 1
+  ZoneID: 0
+  ZoneModeAbility: -1
+  debugColor: {r: 0.5849056, g: 0.041297972, b: 0, a: 0.039215688}

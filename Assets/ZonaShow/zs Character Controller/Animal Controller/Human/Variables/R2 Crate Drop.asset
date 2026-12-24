@@ -1,0 +1,94 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6b12ff7d99dfe34f86c93b0a9dabf45, type: 3}
+  m_Name: R2 Crate Drop
+  m_EditorClassIdentifier: 
+  reaction:
+    reactions:
+    - rid: 5016934661773852750
+    - rid: 5016934661773852751
+    - rid: 5016934661773852752
+    - rid: 5016934661773852753
+    - rid: 5016934661773852754
+  references:
+    version: 2
+    RefIds:
+    - rid: 5016934661773852750
+      type: {class: ModeEnableReaction, ns: ZsCharacterController.Reactions, asm: ZonaShow.ZsCharacterController}
+      data:
+        desc: 
+        Active: 1
+        useLocal: 0
+        localTarget: {fileID: 0}
+        delay: 0
+        TemporalEnable: 1
+        modes:
+        - ID: {fileID: 11400000, guid: c80e8551bcfe84a44aed9be03ec0d311, type: 2}
+          enable: 1
+        - ID: {fileID: 11400000, guid: 8e73d1b9736cc6d4ba429e62256d3518, type: 2}
+          enable: 1
+        - ID: {fileID: 11400000, guid: 27c15aa898049314f8bcc181022e40c9, type: 2}
+          enable: 1
+    - rid: 5016934661773852751
+      type: {class: StateEnableReaction, ns: ZsCharacterController.Reactions, asm: ZonaShow.ZsCharacterController}
+      data:
+        desc: 
+        Active: 1
+        useLocal: 0
+        localTarget: {fileID: 0}
+        delay: 0
+        states:
+        - ID: {fileID: 11400000, guid: e710a09c67fd98842b0178e2925806dd, type: 2}
+          enable: 1
+        - ID: {fileID: 11400000, guid: b2c24f2a25f7aed41b477b7db8db5980, type: 2}
+          enable: 1
+        - ID: {fileID: 11400000, guid: ab5635d7c9cd7214dac457735b3b1f0a, type: 2}
+          enable: 1
+        - ID: {fileID: 11400000, guid: 829c184256552244f93e17a5af899b38, type: 2}
+          enable: 1
+    - rid: 5016934661773852752
+      type: {class: StanceReaction, ns: ZsCharacterController.Reactions, asm: ZonaShow.ZsCharacterController}
+      data:
+        desc: 
+        Active: 1
+        useLocal: 0
+        localTarget: {fileID: 0}
+        delay: 0
+        action: 5
+        ID: {fileID: 11400000, guid: c5ca3512012a57d4e81373beacfcd2e7, type: 2}
+    - rid: 5016934661773852753
+      type: {class: SpeedReaction, ns: ZsCharacterController.Reactions, asm: ZonaShow.ZsCharacterController}
+      data:
+        desc: 
+        Active: 1
+        useLocal: 0
+        localTarget: {fileID: 0}
+        delay: 0
+        type: 3
+        SpeedSet: Ground
+        Index: 1
+        Value: 0
+        animatorSpeed: 1
+    - rid: 5016934661773852754
+      type: {class: IKReaction, ns: ZsCharacterController.IK, asm: ZonaShow.ZsCharacterController}
+      data:
+        desc: 
+        Active: 1
+        useLocal: 0
+        localTarget: {fileID: 0}
+        delay: 0
+        action: 1
+        IKSet:
+          UseConstant: 1
+          ConstantValue: Carry Box
+          Variable: {fileID: 0}
+        targets: []

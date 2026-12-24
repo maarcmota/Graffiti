@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: ad00ee2a3dcd40f46a3895684a3066d1
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 148877
+  packageName: Animal Controller (Malbers Character Controller)
+  packageVersion: 1.4.5a
+  assetPath: Assets/Malbers Animations/Common/Cinemachine/Third Person Cinemachine/CM
+    Third Person Sprint.prefab
+  uploadId: 690757
