@@ -43,7 +43,7 @@ Com base no GDD, o protótipo será um **vertical slice de uma missão de aproxi
 - [ ] Implementar controle dualshock 5.
 - [ ] Implementar movimentação em primeira ou terceira pessoa.
 - [ ] Implementar agachar.
-- [ ] Implementar deitar.
+- [x] Implementar deitar.
 - [ ] Implementar movimento silencioso.
 - [ ] Permitir que o jogador se esconda.
 - [ ] Exibir a área de visão dos inimigos.
@@ -55,6 +55,33 @@ Com base no GDD, o protótipo será um **vertical slice de uma missão de aproxi
 - [ ] Fazer o inimigo patrulhar e reagir a alertas.
 - [ ] Validar o comportamento descrito na seção 6 de IA do GDD.
 
+### Planejamento, Arquitetura & Ferramentas (Game Manager / Debug)
+
+- [ ] Game - Mapear as mecanicas incluidas e a incluir
+- [ ] Lista de elementos do desenvovlimento do prototipo para replicação,
+    - Flare.
+    - Explosion Calm UI All screen
+    - Text of Mission Callouts (Dark Souls)
+    - Numero de dano nos inimigos (Pequeno e Agrupado) | Desabilitar pelo Menu - UI Clean 
+    - Elementos da Movimentação: Entrada baixa, Entrada baixa tubular, Estreito.
+    - Tela de Carregamento (Cinza sketch silueta)
+    - God Rays
+    - Time Remap + Remap Tools
+    - Fake Point Light (+Prefabs)
+    - Personagem Cachorro Lego v1
+- [ ] Game Manager - Include debug in ZS prototype.
+- [ ] Game Manager - Mapear os controles (Pedir pra Ia fazer uma lista PC/PS5)
+- [ ] Game Manager - Sistema de saves
+- [ ] Game Manager - Mundo Aberto do FF XIV
+    Instancias.
+- [ ] Game Manager - Mini-mapa do FF XIV
+- [ ] Suporte para controle | opção de skippar os audios/dialogos
+- [ ] Debug - Tempo passado na fase | Tempo passado entre o ultimo checkpoint | Pausar tempo se o jogador ficar parado (Cadeirinha)
+- [ ] Game Manager - Reconhecer quando o jogador ficar parado em uma tela.
+- [ ] Game Manager - Disable features by chatting in debug chat ( make a disable checkbox)
+- [ ] game featyres (obtainable / já obtido) --- atravez do debug.
+- [ ] Debug - Vigiar repetição com base no playtime de cada seção. puzzles simples (3 ou 5).
+- [ ] Game Manger - Make cheat tab grid update animation. Fazer os componentes serem modulares e ativaceis a cerca de cada grupo de funcoes cheat. Ex inimigos dormir
 
 ## 2.1. To include
 
@@ -175,7 +202,6 @@ Um protótipo não precisa conter toda a história, mas pode apresentar:
 - [ ] Implementar uma arma não letal ou disruptiva.
 - [ ] Implementar uma IA simples baseada em estado.
 - [ ] Implementar save entre base e missões.
-- [ ] Não incluir multiplayer.
 - [ ] Não incluir bosses completos.
 - [ ] Não incluir os cinco artefatos completos.
 - [ ] Não incluir todas as 55 missões.

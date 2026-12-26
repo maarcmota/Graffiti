@@ -170,8 +170,10 @@ alt: Graffiti
 ### 1.3 Gênero
 Stealth. "Zona Show" Tem fortes influencias de 'Metal Gear Solid 5: The Phantom Pain', 'Hotline Miami' e também 'Marc Ecko's Getting Up: Contents Under Pressure', os quais são jogos de mesmo estilo. Metal Gear pela Infiltração, Hotline Miami pela Personificação e Acidez, e Marc Ecko's pela Vanguarda em jogos de Graffiti.
 
-### 1.4 Público alvo **{TODO}** **[GUSTAVO GG2 ALMEIDA]**
-A partir do guia de classificação etária disponibilizado pela Secretaria Nacional da Justiça (SNJ), nosso jogo, “Craft Again!”, é classificado na categoria Livre, pois possui conteúdo informativo e sem a presença de violência.
+### 1.4 Público alvo
+- **Faixa etária:** 22 a 40 anos (Millennials e Gen Z mais velhos).
+- **Perfil demográfico:** majoritariamente masculino (estimativa de ~85% a 92%, seguindo o padrão histórico dos gêneros *Military/Tactical Shooter* e *Stealth* na Steam — recorte baseado em dados da Steam).
+- **Perfil de consumo e preferências:** fãs de espionagem, operações militares e thrillers *noir* que valorizam liberdade de abordagem. Consomem obras como *Reacher* e jogos de Hideo Kojima; mesmo em jogos abertos como *GTA*, costumam tentar jogar de forma furtiva na maior parte do tempo e apreciam propostas táticas e pé no chão.
 
 ### 1.5 Game flow 
 
@@ -189,10 +191,21 @@ O objetivo do loop central é tentar fazer pelo menos uma missão ou pegar um it
   - [ ] Entardecer na base.
   - [ ] Noite em missão.
 
-### 1.6 Estilo estético **{TODO}**
-O estilo estético bebe de muitas fontes. O jogo apresenta uma junção de 3D Flat, com 3D estilizado e até o 3D Hand-painted, tornando o estilo estético único, porém familiar. Escolhemos esse estilo porque por mais que a Reciclagem seja um problema crítico e mundial, queremos passar isso com um tema lúdico, onde o jogador poderá aprender um pouco enquanto se diverte. Com isso, o cartunesco, simplificado e colorido, foi a melhor opção. A inspiração visual inicial foram jogos como: “Overwatch” e “Ratchet and Clank”, pela forma como os visuais chamavam muita atenção, principalmente em máquinas. Porém logo tivemos uma abordagem mais simplificada e cômica, que nos ajudaria muito a respeito do tempo de desenvolvimento. “Overland” foi um título que abriu nossos olhos de como poderíamos poupar muito tempo de desenvolvimento simplificando os modelos 3D e ainda sim ganhar um apelo visual. A partir disso títulos como “Moving Out” e “Tools Up” se tornaram as inspirações chave para juntar um visual apelativo e modelos 3D simplificados, que casariam perfeitamente com a nossa proposta de jogo.
+### 1.6 Estilo estético
+O estilo estético de Zona Show combina 3D estilizado, elementos flat e influências de pintura à mão (hand-painted), priorizando formas simplificadas, silhuetas legíveis e cores expressivas. Embora o gênero stealth/tático normalmente adote estética realista com trajes militares e visual pé no chão, o projeto assume a liberdade de explorar uma direção mais divertida e descontraída — aproximando-se do espírito visual de “The Outer Worlds 2” (especialmente caso considere migração para perspectiva em primeira pessoa) — sem abrir mão da violência no jogo, que é um elemento valorizado pelo público-alvo. Essa escolha contrasta o cenário urbano sombrio de ditadura e infiltração com a força visual da cultura hip-hop e do graffiti, destaca superfícies pintáveis e alertas no gameplay e otimiza o tempo de produção dos modelos 3D. Como referências complementares de visual e tom, o projeto também se apoia em “Hotline Miami” (cores ácidas, contraste e personalidade), “Dodgeball Academia” (estilização vibrante), “No Sun to Worship” (atmosfera stealth minimalista) e “Smiling Friends” (humor crítico e caricato).
 
 ### 1.7 Fundamentação do tema do jogo
+A fundamentação do jogo parte da premissa de um stealth em que o jogador é constantemente convidado e incentivado a **não entrar em combate**. Com recursos limitados, ele precisa observar o ambiente, agir com criatividade e encontrar soluções variadas para atravessar cada seção, em vez de enfrentar todos os inimigos diretamente.
+
+**Loop principal de gameplay:**
+1. **Lobby (Safezone):** o jogador prepara o personagem, escolhendo itens, armas, ferramentas e trajes para a próxima operação.
+2. **Missão de infiltração:** entra na fase, cumpre os objetivos (com variações de formato que podem quebrar a fórmula com situações inesperadas, mantendo conexão com o loop central) e faz a extração.
+3. **Retorno ao Lobby:** volta com recompensas que ampliam suas possibilidades estratégicas.
+
+**Progressão integrada à narrativa (Missão → NPC → Ferramenta → Gameplay):**
+Ao longo das missões, o jogador encontra, ajuda ou resgata NPCs que passam a integrar o lobby. Cada novo personagem desbloqueia ferramentas, armas, equipamentos ou formas inéditas de interagir com o mundo — mantendo missões, personagens, lobby e mecânicas sempre conectados sem sistemas desconexos.
+
+- **Exemplo — Missão: Resgatar um Pintor:** um pintor preso pelo governo por cobrir cartazes de propaganda do regime precisa ser resgatado em uma infiltração. Ao concluir a missão, ele passa a integrar o lobby e desbloqueia o **rolo de tinta**, permitindo fazer grafites pelo cenário, distrair inimigos, atrapalhar a visão dos guardas e abrir novas possibilidades táticas nas fases seguintes.
 
 ### 1.8 Equipe de desenvolvimento
 
@@ -221,7 +234,9 @@ GG: Uma boa ideia, com alta complexidade, mecânicas simples e escaláveis, para
 
 Todos os itens, incluindo as armas, têm um ID, um nome e um preço, que pode ser 0.
 
-### 1.11 Análise dos jogos [:: TODO ::] [:: TODO ::] [:: TODO ::]
+### 1.11 Análise dos jogos
+
+**Jogos de referência direta:** *Aragami 2*, *Ready or Not*, *No Sun to Worship*, *Sniper Elite 5*, *Ghost Recon*, *Hitman*, *Intravenous* e *Intravenous 2*.
 
 # **No Sun to Worship**
 
@@ -468,6 +483,15 @@ As ações de graffiti, infiltração, uso de equipamentos e combate devem apoia
 
 ### 2.9 Combate e inimigos
 
+#### Níveis de Ameaça (Escalada por Armamento Equipado)
+
+O jogador possui um **Medidor de Nível de Ameaça**, determinado dinamicamente pela arma equipada no momento. Os inimigos ajustam sua reação de acordo com o nível atual:
+
+- **Nível 0 — Pacífico (Sem arma equipada):** inimigos ignoram o jogador (não acumulam detecção nem atacam) e permitem interação de dialogo. Caso o jogador já esteja em alerta/combate e guarde a arma, o inimigo só volta a ignorá-lo após ser despistado (detecção zerada).
+- **Nível 1 — Arma Não Letal:** inimigos detectam normalmente e respondem com ataque corpo a corpo.
+- **Nível 2 — Arma Letal:** inimigos que possuírem arma à distância passam a atirar no jogador, mantendo combate corpo a corpo a curta distância.
+- **Nível 3 — Arma Explosiva (ex.: Granada):** além dos ataques anteriores, inimigos passam também a arremessar explosivos/granadas contra o jogador.
+
 - [ ] Implementar vida, dano, cura, morte e ataques.
 - [ ] Implementar sistema de inimigos.
 - [ ] Implementar perseguidores.
@@ -675,8 +699,8 @@ Uma parte da história será contada por imagens em movimento que marcam o iníc
 
 ## 5 INTERFACE
 
-### 5.1 Sistema visual **{TODO}**
-HUD:
+### 5.1 Sistema visual
+A interface tem como principal referência a UI de **Ghost Recon** (padrão funcional, limpo e seguro das interfaces da Ubisoft), mantendo linhas claras e organização tática para HUD (objetivos no canto superior esquerdo, munição e equipamentos no inferior esquerdo, minimapa circular no inferior direito e legendas centralizadas), tela de preparação/loadout e mapa tático regional (`TACMAP`). Sobre essa estrutura funcional, aplica-se uma **camada visual mais cartoon** alinhada à identidade estética de *Zona Show*.
 
 ### 5.2 Sistema de controle **{TODO}**
 O jogador utiliza o mouse para selecionar, construir, rotacionar e demolir estruturas. As teclas “W”,”A”,”S”,”D” e “Espaço” para a movimentação do personagem e a tecla “E” para interação com objetos.
@@ -685,8 +709,8 @@ O jogador utiliza o mouse para selecionar, construir, rotacionar e demolir estru
 - **Hints:** Na tela de loading o jogador se depara com pequenas dicas, que podem ajudar ele ao longo do gameplay;
 - **Livro de Receita:** É um livro de receitas que fica sempre disponível durante as fases, onde o jogador pode consultar tanto o'que ele pode fazer com determinado material, quanto consultar como fazer determinado material. Com essa junção de "o'que fazer com”, e “como fazer” ele tem acesso a todos os craftings do jogo.
 
-### 5.4 Sistema de Upgrades **{TODO}**
-Atravez da interface, o jogador pode acessar uma tela, em que mostra 
+### 5.4 Sistema de Upgrades
+Os upgrades são focados em **armas, ferramentas e equipamentos**, realizados diretamente com **NPCs na Safezone (Lobby)** conforme personagens são resgatados e desbloqueados nas missões — evitando depender de uma árvore de habilidades tradicional, menos aderente ao gênero.
 
 ### 5.5 Rastreamento e interface
 
@@ -768,18 +792,15 @@ A segunda etapa foi escolher qual pipeline visual iríamos desenvolver, entre el
 | Armazenamento | 5 GB de espaço disponível | - |
 | Placa de Som | DirectX Compatible Sound Card | - |
 
-### 7.3 Requisitos e uso de rede **{TODO OG}**
-Nosso jogo é totalmente offline. O jogador não necessita de acesso a internet para jogá-lo, a partir do momento que o jogador já possui o jogo instalado em seu PC.
+### 7.3 Requisitos e uso de rede
+Para realizar o login e acessar o jogo é necessário conexão com a internet; após o acesso inicial, toda a experiência principal ocorre de forma **offline**.
 
-## 8 MODELO DE NEGÓCIOS **{TODO OG}**
+Caso o jogador permaneça conectado à internet, recursos online opcionais permitem que outros jogadores disputem ou dominem seus pontos de graffiti.
 
-Descreva nessa seção como pretende monetizar o jogo, se é que ele será monetizado. Se for vendido, por exemplo, informe qual a faixa de preço. Se houver compras dentro do jogo, como serão feitas? Quais serão as estratégias de divulgação para ampliar a comunidade de fãs e possíveis compradores (redes sociais, mídia especializada, demo, early access etc.).
+## 8 MODELO DE NEGÓCIOS
 
-Mesmo que o jogo não venha a ser monetizado, é importante detalhar aspectos como o Canvas do jogo, a Análise SWOT e outros que seu orientador julgar necessário para que os elementos mercadológicos do jogo fiquem claros para o leitor.
-
-A citação direta com mais de três linhas foi deixada neste texto apenas para demonstração do estilo do Word a ser utilizado.
-
-As citações diretas, no texto, com mais de três linhas, devem ser destacadas com recuo de 4 cm da margem esquerda, com letra menor que a do texto utilizado e sem as aspas. No caso de documentos datilografados, deve-se observar apenas o recuo. (ABNT, 2002, p. 2)
+- **Modelo de venda:** compra única (*premium*), sem DLCs pagas nem passes de acesso.
+- **Faixa de preço estimada:** entre **US$ 10 e US$ 15** (valor final a ser definido após avaliação da primeira demo jogável).
 
 ## 9 TESTES E VALIDAÇÃO DO JOGO **{TODO OG}**
 

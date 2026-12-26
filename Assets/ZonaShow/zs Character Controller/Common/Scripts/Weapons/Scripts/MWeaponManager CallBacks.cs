@@ -239,11 +239,30 @@ namespace ZsCharacterController
         }
 
 
+        /// <summary>
+        /// Invoked when the player collects a weapon that matches an already-owned weapon (same WeaponID).
+        /// Parameters: (existingWeapon, absorbedDuplicate). Intended as a future hook for ammo refills.
+        /// </summary>
+        public event System.Action<MWeapon, MWeapon> OnDuplicateWeaponCollected;
+
         /// <summary> Store a weapon on its holster</summary>
         public virtual void Holster_SetWeapon(MWeapon Next_Weapon)
         {
             if (Next_Weapon != null)
             {
+                var existingSame = FindOwnedWeaponByID(Next_Weapon);
+                if (existingSame != null)
+                {
+                    Debugging($"[Duplicate Weapon Collected] → [{Next_Weapon.name}] matches [{existingSame.name}] (WeaponID={Next_Weapon.WeaponID}). Absorbing duplicate.", "yellow");
+                    OnDuplicateWeaponCollected?.Invoke(existingSame, Next_Weapon);
+
+                    if (!Next_Weapon.gameObject.IsPrefab())
+                    {
+                        Destroy(Next_Weapon.gameObject);
+                    }
+                    return;
+                }
+
                 if (Next_Weapon.gameObject.IsPrefab())
                 {
                     Debugging($"[Weapon {Next_Weapon.name} is a Prefab] → [Instantiating]", "green");
@@ -288,6 +307,31 @@ namespace ZsCharacterController
                     Equip_Fast(); //Equip the new weapon if the last one was equipped
                 }
             }
+        }
+
+        /// <summary>Checks whether the player already holds or has holstered another weapon with the same WeaponID.</summary>
+        protected virtual MWeapon FindOwnedWeaponByID(MWeapon candidate)
+        {
+            if (candidate == null) return null;
+
+            if (Weapon != null && Weapon != candidate && Weapon.WeaponID == candidate.WeaponID)
+            {
+                return Weapon;
+            }
+
+            if (holsters != null)
+            {
+                for (var i = 0; i < holsters.Count; i++)
+                {
+                    var hw = holsters[i]?.Weapon;
+                    if (hw != null && hw != candidate && hw.WeaponID == candidate.WeaponID)
+                    {
+                        return hw;
+                    }
+                }
+            }
+
+            return null;
         }
         protected virtual void Holster_AddWeapon(Holster holster, MWeapon weap)
         {

@@ -70,6 +70,7 @@
 
 - PaintCore: `Assets\Plugins\CW\PaintCore\Required\Scripts\CwColor.cs` replaces `[SerializeField]` on the nested `Contribution` class with `[System.Serializable]`; the original attribute caused compiler error CS0592.
 - Malbers Animations: `Assets\Malbers Animations\Common\Scripts\Animal Controller\ComboManager.cs` makes `ActiveComboSequence` return `null` if there is no active combo. `OnModeEnd` checks for a missing sequence, but its former property accessed `ActiveCombo.CurrentSequence` before that check and threw when a combo was not selected. This guard was exercised during an attack-release test without reproducing the exception.
+- ZsCharacterController: `Assets\ZonaShow\zs Character Controller\Common\Scripts\Weapons\Scripts\MShootable.cs` guards `ProjectilePool?.Clear()` in `OnProjectileChanged` so switching projectiles at runtime works when projectile pooling is disabled (`poolSize = 0`).
 
 ### PaintBall prototype
 
@@ -81,12 +82,22 @@
 
 - See `Resumo PaintCore.md` for the plugin overview and license notes.
 
+### Enemy prototype (Option A)
+
+- Prefab: `Assets\ZonaShow\Prefabs\P_ZS_CHAR_Enemy_01.prefab` (variant of `Assets\ZonaShow\zs Character Controller\Animal Controller\Human\Steve AI Enemy.prefab`, using the `ZsCharacterController` namespace). Placed in `Assets\ZonaShow\Scenes\LVL_ZS_AbandonedWarehouse.unity` under `────────── Characters ──────────`.
+- Option A layout: `Simple Follow` child (active) runs `ZsCharacterController.FollowTarget` + `Assets\ZonaShow\Scripts\Enemy\ZsEnemyVision.cs` (no NavMesh required). `AI Control and Brain` child (`NavMeshAgent` + `MAnimalAIControl` + `MAnimalBrain` wired to `Eyes`) is pre-configured and disabled for later stealth/NavMesh migration. `Assets\ZonaShow\Prefabs\zs Character Controller.prefab` also has `AITarget` attached.
+- Health & Bow damage: Enemy `Stats` Health is `100`. `Bow PaintBall.prefab`, `Bow Collectable PaintBall.prefab`, and `Paint Ball Projectile.prefab` (`Assets\ZonaShow\Scripts\Weapons\ZsPaintBallProjectile.cs`, `KeepValues = false`, trigger collider, `SphereCastAll` sweep) deal `50` base damage and penetrate any number of enemies (prioritizing headshots and hitting each enemy once per pass while still stopping/painting on solid walls); root `MDamageable` applies `1x` (`50` torso) and `R_Head`'s `MDamageable` applies `2x` (`100` headshot instant kill). Root `CapsuleCollider` stops below head height (`y = 1.48`).
+- Player-enemy pass-through: `ProjectSettings/DynamicsManager.asset` ignores physics collisions between layers `Animal` (20) and `Enemy` (23) so the player can walk straight through enemies while bow SphereCasts still hit enemies via LayerMask.
+- Flash distraction ammo & Chat commands: `Assets\ZonaShow\Prefabs\P_ZS_VFX_FlashProjectile_01.prefab` (`Assets\ZonaShow\Scripts\Weapons\ZsFlashProjectile.cs`) detonates a flash burst on impact that calls `ZsEnemyVision.FlashDistract(...)`, immediately zeroing awareness/pursuit and briefly blinding enemies in range. `Assets\ZonaShow\Scripts\Weapons\ZsBowAmmoController.cs` on `zs Character Controller.prefab` switches the equipped bow between `Paint Ball Projectile.prefab` and `P_ZS_VFX_FlashProjectile_01.prefab`. `Assets\ZonaShow\Prefabs\P_ZS_UI_Chat_01.prefab` (extracted from `Main.unity` into `LVL_ZS_AbandonedWarehouse.unity`, anchored bottom-left) drives `ChatManager.cs` with `T` to focus/type, locking player `InputSource` while typing, and supporting `/ammo flash` and `/ammo regular`.
+- Overhead HUD: `Enemy Status HUD` child uses `Assets\ZonaShow\Scripts\Enemy\ZsEnemyStatusHUD.cs`, `Assets\ZonaShow\UI\T_ZS_UI_WhitePixel.png`, and `Assets\ZonaShow\Materials\M_ZS_UI_AlwaysOnTop.mat` (`Assets\ZonaShow\Shaders\ZS_UI_AlwaysOnTop.shader`, `ZTest Always`, `Queue = Overlay`) to display Health (top) and Vision/Awareness (bottom) with camera billboarding, distance-compensated scaling, and visibility through walls.
+- Player combat, contact attack & debug hacks: `Assets\ZonaShow\Scripts\Player\ZsPlayerCombatStatus.cs` (100 HP, 5s initial spawn invincibility for both health and enemy detection, adjustable 5m wall-safe knockback, 1s invulnerability shield with translucent cyan bubble VFX) + `Assets\ZonaShow\Prefabs\P_ZS_UI_PlayerHUD_01.prefab` (`ZsPlayerHealthHUD.cs`, top-left HP + shield bar + 3-circle Threat Level indicator + grenade cook fuse bar). `Assets\ZonaShow\Scripts\Enemy\ZsEnemyContactAttack.cs` on `P_ZS_CHAR_Enemy_01.prefab` triggers Malbers `Attack1` animation and deals `50` contact damage (`FollowTarget.stopDistance = 0.75`). `ChatManager.cs` adds `/hack health <int>`, `/enemy <ID>` (`ZsEnemyRegistry.asset`: `E01`), and `/item <ID>` (`ZsItemRegistry.asset`: `I01` Arco PaintBall, `I02` Estilingue, `I03` / aliases `e03`, `granada` → Granada PaintBall).
+- Threat Levels (0–3), Peaceful Dialogue & Cookable PaintBall Grenade (`I03`/`E03`): `Assets\ZonaShow\Scripts\Player\ZsThreatLevel.cs` + `Assets\ZonaShow\Scripts\Weapons\ZsWeaponThreatTag.cs` compute live threat tier from equipped weapon (`0` unarmed Peaceful, `1` Non-Lethal Slingshot or Bow `ammo flash`, `2` Lethal Bow `ammo regular`, `3` Explosive Grenade). At Level 0 (and unalerted), `ZsEnemyVision` ignores the player and `Assets\ZonaShow\Scripts\Enemy\ZsEnemyDialogue.cs` + `Assets\ZonaShow\Prefabs\P_ZS_UI_Dialogue_01.prefab` (`ZsSimpleDialogueUI.cs`) enable `[E]` single-screen dialogue; if already alerted, holstering only returns to peaceful after evasion. `Assets\ZonaShow\Scripts\Enemy\ZsEnemyThreatCombat.cs` escalates enemy attacks to ranged `50`-damage shots at Level 2 and grenade throws at Level 3. `Assets\ZonaShow\Prefabs\Grenade Collectable PaintBall.prefab` (`ZsGrenadePickup.cs`) + `ZsPlayerGrenadeController.cs` + `Assets\ZonaShow\Prefabs\P_ZS_VFX_PaintGrenade_01.prefab` (`ZsPaintGrenade.cs`) provide an equippable cookable sphere grenade (hold Left Mouse to cook, release to throw, `3`/`G` to toggle) exploding with PaintIn3D PaintBall decals and splash VFX.
+
 ## Current conversation context
 
 - The user wants this file to preserve project context and be updated as we learn or make meaningful changes across the project.
 - Although the project is configured to use URP, the user expected it to be using Unity's Built-in Render Pipeline. Whether that expectation is a desired change or just a mistaken assumption is not yet confirmed.
-- The project has a `ChatManager` script at `Assets\ZonaShow\Scripts\ChatManager.cs`. It creates chat messages from a prefab, displays them under a `CanvasGroup`, and sends the input text when Return is pressed.
-- `ChatManager` uses TextMeshPro and Unity's legacy `Input.GetKeyDown(KeyCode.Return)` API, while the Input System package is also installed.
+- The project has a `ChatManager` script at `Assets\ZonaShow\Scripts\ChatManager.cs` (prefab `Assets\ZonaShow\Prefabs\P_ZS_UI_Chat_01.prefab`). It displays messages in a bottom-left `VerticalLayoutGroup`, focuses with `T`, submits via `TMP_InputField.onSubmit` / `Return` (supporting both Legacy Input and Unity Input System), locks player `InputSource` while typing, and executes commands requiring a leading `/` (`/ammo flash`, `/ammo regular`, `/hack health <int>`, and `/enemy <ID>`).
 - The ZonaShow scripts currently include `ChatManager.cs`, `ChatMessage.cs`, and `ZsAnimal\ZsAnimal.cs`. This is not a complete inventory of the project.
 
 ## Markdown documents
@@ -94,9 +105,13 @@
 - Project planning and context documents are in `Context\`:
   - `Context.md` — project context.
   - `Resumo PaintCore.md` — overview of PaintCore, its role in the CW painting plugins, project integration, and license notes.
-  - `Backlog.md` — project backlog.
-  - `GDD_Craft Again.md` — game design document.
-  - `gdd_zona_show.md` — Zona Show GDD.
+  - `Resumo Malbers Animal Controller.md` — practical summary of Malbers Animal Controller.
+  - `Mecanicas\` — per-mechanic design and implementation reference documents:
+    - `Mecanicas\IA_e_Combate.md` — AI (stealth, detection, evasion, states) and combat rules (health, hitboxes, ammo, gadgets, enemy HUD).
+    - `Mecanicas\Debugs_e_Game_Manager.md` — Game Manager responsibilities, debug chat, ammo hacks (`/ammo flash`, `/ammo regular`), and planned cheat/telemetry tools.
+  - `Backlog\` — project backlogs, prototype scope (`Zonashow - Prototipo.md`), mechanics notes (`Zonashow - Mecanicas.md`), and market study.
+  - `GDD_Craft_Again.md` — earlier game design document.
+  - `GDD_Zona_Show.md` — Zona Show GDD.
 - Unity MCP skill documentation is in `.claude\skills\` (`SKILL.md` files).
 - The multiplayer chat example has its README at `Assets\Multiplayer-Chat-using-Netcode-for-Gameobjects-with-Unity-main\README.md`.
 

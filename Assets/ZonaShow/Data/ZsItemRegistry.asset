@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b5ca950b9fbb1c459ad9cc21878059f, type: 3}
+  m_Name: ZsItemRegistry
+  m_EditorClassIdentifier: Assembly-CSharp::ZonaShow.Items.ZsItemRegistry
+  entries:
+  - number: 1
+    id: I01
+    displayName: Arco PaintBall
+    price: 0
+    prefab: {fileID: 4890517734742950502, guid: b1e4c9f8a2d44e119a7c3d5e6f8a1024, type: 3}
+    extraAliases: []
+  - number: 2
+    id: I02
+    displayName: Estilingue
+    price: 0
+    prefab: {fileID: 4890517734742950502, guid: b046dc2acc7bd8d4586d46d929223bd5, type: 3}
+    extraAliases: []
+  - number: 3
+    id: I03
+    displayName: Granada PaintBall
+    price: 0
+    prefab: {fileID: 145466936333402978, guid: a7b7e25e67d659445ac4304335f130a5, type: 3}
+    extraAliases:
+    - e03
+    - granada

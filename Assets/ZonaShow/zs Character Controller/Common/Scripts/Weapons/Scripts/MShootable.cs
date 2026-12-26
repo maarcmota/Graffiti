@@ -175,8 +175,8 @@ namespace ZsCharacterController.Weapons
         {
             if (newProjectile != m_Projectile)
             {
-                //Reset pool
-                ProjectilePool.Clear();
+                //Reset pool (guard when pooling is disabled with pool size 0)
+                ProjectilePool?.Clear();
                 PopulatePool();
             }
         }

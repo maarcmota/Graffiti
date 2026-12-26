@@ -163,6 +163,25 @@
     Cutscene também narrada pelo Shotgun, em que se passaram os motion graphics.
 - [ ] Arte - Planejar 1 hora de cutscenes. Incluir no planejamento das missões.
 
+
+GG:
+- [ ] Missão - Arco-íris | Invadir uma área protegida e encontrar 7 latas de cores diferentes para completar um grafite de arco-íris (ARCO IRU).
+    Condição: cada cor está em um lugar diferente, exigindo exploração.
+- [ ] Missão - Apagão | Entrar sem equipamentos -> encontrar um galpão de ferramentas -> pegar os materiais necessários e desligar a energia do local -> aproveitar a escuridão para grafitar e escapar.
+    Condição: sem luz, os guardas usam lanternas.
+- [ ] Missão - No topo do mundo | Invadir uma torre de comunicação, subir por espaços apertados, atravessar áreas técnicas e chegar ao topo para deixar um grafite visível pela cidade inteira (referência: CrackHouse do GTA 6).
+    Condição: missão longa, com vários pontos de vigilância.
+- [ ] Missão - Corrida contra o tempo | Invadir um galpão abandonado e grafitar o máximo de superfícies possíveis antes que o cronômetro termine.
+    Condição: pontuação por quantidade, tamanho e variedade dos grafites.
+- [ ] Missão - Ponto cego | Grafitar as costas de um número determinado de guardas sem ser descoberto.
+    Condição: observar rotas, distrações e posicionamento dos NPCs.
+- [ ] Missão - Trabalho de precisão | Encontrar um desenho específico no mapa e reproduzi-lo em uma parede, respeitando tamanho, cores e formato (referência: senhas do GTA 6 que ficam nos bancos).
+    Condição: quanto mais próximo do modelo, maior a pontuação.
+- [ ] Missão - Caminho alternativo | Chegar de helicóptero (tipo o Pequod do Metal Gear Solid 5) e invadir um complexo utilizando telhados, tubulações e passagens externas para chegar ao ponto de grafite.
+    Ferramenta: equipamentos de escalada ou mobilidade.
+- [ ] Missão - Tamanho importa | Grafitar uma superfície enorme, em que as latas convencionais não dão conta do trabalho.
+    Condição: juntar o máximo de tinta antes de começar.
+
 ### Marketing, Referências & Aprendizado
 
 - [ ] FAB - Zonashow unity + FAB

@@ -129,21 +129,31 @@ public sealed class PaintBallBowStartup : MonoBehaviour
         }
 
         var projectile = projectileObject.GetComponent<MProjectile>();
-        var decal = projectileObject.GetComponent<CwPaintDecal>();
-        var painter = projectileObject.GetComponent<PaintBallProjectilePainter>();
-        var hitCollisions = projectileObject.GetComponent<CwHitCollisions>();
-
-        if (projectile == null || decal == null || painter == null || hitCollisions == null)
+        if (projectile == null)
         {
-            Debug.LogError(
-                "The PaintBall projectile requires MProjectile, CwPaintDecal, CwHitCollisions, and PaintBallProjectilePainter components.",
-                projectileObject);
+            Debug.LogError("The equipped bow is about to fire a projectile without an MProjectile component.", projectileObject);
             return;
         }
 
         projectile.enabled = true;
-        decal.enabled = true;
-        hitCollisions.enabled = false;
-        painter.enabled = true;
+
+        var decal = projectileObject.GetComponent<CwPaintDecal>();
+        var painter = projectileObject.GetComponent<PaintBallProjectilePainter>();
+        var hitCollisions = projectileObject.GetComponent<CwHitCollisions>();
+
+        if (decal != null)
+        {
+            decal.enabled = true;
+        }
+
+        if (hitCollisions != null)
+        {
+            hitCollisions.enabled = false;
+        }
+
+        if (painter != null)
+        {
+            painter.enabled = true;
+        }
     }
 }
