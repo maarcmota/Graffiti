@@ -5,6 +5,7 @@ using UnityEngine.UI;
 using TMPro;
 using ZonaShow.Enemy;
 using ZonaShow.Items;
+using ZonaShow.Masks;
 using ZonaShow.Player;
 using ZonaShow.Weapons;
 using ZsCharacterController.Controller;
@@ -21,6 +22,7 @@ public class ChatManager : MonoBehaviour
     [Header("Debug Spawner")]
     [SerializeField] private ZsEnemyRegistry enemyRegistry;
     [SerializeField] private ZsItemRegistry itemRegistry;
+    [SerializeField] private ZsMaskRegistry maskRegistry;
     [Min(1f)] [SerializeField] private float enemySpawnDistance = 5f;
     [Min(0.5f)] [SerializeField] private float itemSpawnDistance = 2.2f;
     [SerializeField] private LayerMask spawnObstructionLayers = ~((1 << 2) | (1 << 5) | (1 << 15) | (1 << 20) | (1 << 23) | (1 << 30));
@@ -63,7 +65,7 @@ public class ChatManager : MonoBehaviour
             playerName = "Player";
         }
 
-        PostSystemMessage("Chat ativo (T digitar, Enter enviar). Comandos: /ammo | /hack health <int> | /enemy <ID> | /item <ID>");
+        PostSystemMessage("Chat ativo (T digitar, Enter enviar). Comandos: /ammo | /hack health <int> | /enemy <ID> | /item <ID> | /mask <ID|equip|remove>");
     }
 
     private void Update()
@@ -256,7 +258,14 @@ public class ChatManager : MonoBehaviour
             return;
         }
 
-        PostSystemMessage($"Comando desconhecido: {cmd}. Use /ammo, /hack health <int>, /enemy <ID> ou /item <ID>.");
+        if (normalizedCmd.Equals("mask", System.StringComparison.OrdinalIgnoreCase) ||
+            normalizedCmd.Equals("mascara", System.StringComparison.OrdinalIgnoreCase))
+        {
+            HandleMaskCommand(parts);
+            return;
+        }
+
+        PostSystemMessage($"Comando desconhecido: {cmd}. Use /ammo, /hack health <int>, /enemy <ID>, /item <ID> ou /mask <ID|equip|remove>.");
     }
 
     private void HandleAmmoCommand(string[] parts)
@@ -380,7 +389,15 @@ public class ChatManager : MonoBehaviour
 
         if (!itemRegistry.TryFind(parts[1], out var entry))
         {
-            PostSystemMessage($"ID '{parts[1]}' não encontrado. Disponíveis: {itemRegistry.GetAvailableIdsSummary()}");
+            // Also allow spawning Mask items (M01, M02...) directly via /item M01.
+            if (maskRegistry != null && maskRegistry.TryFind(parts[1], out var maskDef))
+            {
+                SpawnMaskPickup(maskDef);
+                return;
+            }
+
+            var maskHint = maskRegistry != null ? $" | Máscaras: {maskRegistry.GetAvailableIdsSummary()}" : string.Empty;
+            PostSystemMessage($"ID '{parts[1]}' não encontrado. Disponíveis: {itemRegistry.GetAvailableIdsSummary()}{maskHint}");
             return;
         }
 
@@ -411,6 +428,132 @@ public class ChatManager : MonoBehaviour
 
         var label = string.IsNullOrWhiteSpace(entry.displayName) ? entry.prefab.name : entry.displayName;
         PostSystemMessage($"Item invocado: {entry.CanonicalId} — {label}.");
+    }
+
+    private void HandleMaskCommand(string[] parts)
+    {
+        if (parts.Length < 2 || parts[1].Equals("list", System.StringComparison.OrdinalIgnoreCase))
+        {
+            var ids = maskRegistry != null ? maskRegistry.GetAvailableIdsSummary() : "(ZsMaskRegistry não configurado)";
+            PostSystemMessage($"Uso: /mask <ID> (cria item) | /mask equip <ID> (equipa direto) | /mask remove. Disponíveis: {ids}");
+            return;
+        }
+
+        var arg1 = parts[1];
+        if (arg1.Equals("remove", System.StringComparison.OrdinalIgnoreCase) ||
+            arg1.Equals("remover", System.StringComparison.OrdinalIgnoreCase) ||
+            arg1.Equals("unequip", System.StringComparison.OrdinalIgnoreCase) ||
+            arg1.Equals("clear", System.StringComparison.OrdinalIgnoreCase) ||
+            arg1.Equals("off", System.StringComparison.OrdinalIgnoreCase) ||
+            arg1.Equals("none", System.StringComparison.OrdinalIgnoreCase))
+        {
+            var controller = FindAnyObjectByType<ZsPlayerMaskController>();
+            if (controller == null)
+            {
+                PostSystemMessage("Erro: ZsPlayerMaskController não encontrado no jogador.");
+                return;
+            }
+
+            controller.RemoveMask(out var feedback);
+            PostSystemMessage(feedback);
+            return;
+        }
+
+        if (maskRegistry == null)
+        {
+            PostSystemMessage("Erro: ZsMaskRegistry não configurado no ChatManager.");
+            return;
+        }
+
+        if (arg1.Equals("equip", System.StringComparison.OrdinalIgnoreCase) ||
+            arg1.Equals("equipar", System.StringComparison.OrdinalIgnoreCase))
+        {
+            if (parts.Length < 3)
+            {
+                PostSystemMessage($"Uso: /mask equip <ID>. Disponíveis: {maskRegistry.GetAvailableIdsSummary()}");
+                return;
+            }
+
+            if (!maskRegistry.TryFind(parts[2], out var equipDef))
+            {
+                PostSystemMessage($"Máscara '{parts[2]}' não encontrada. Disponíveis: {maskRegistry.GetAvailableIdsSummary()}");
+                return;
+            }
+
+            var controller = FindAnyObjectByType<ZsPlayerMaskController>();
+            if (controller == null)
+            {
+                PostSystemMessage("Erro: ZsPlayerMaskController não encontrado no jogador.");
+                return;
+            }
+
+            controller.EquipMask(equipDef, out var feedback);
+            PostSystemMessage(feedback);
+            return;
+        }
+
+        var query = arg1;
+        if ((arg1.Equals("create", System.StringComparison.OrdinalIgnoreCase) ||
+             arg1.Equals("spawn", System.StringComparison.OrdinalIgnoreCase) ||
+             arg1.Equals("criar", System.StringComparison.OrdinalIgnoreCase)) && parts.Length >= 3)
+        {
+            query = parts[2];
+        }
+
+        if (!maskRegistry.TryFind(query, out var maskDef))
+        {
+            PostSystemMessage($"Máscara '{query}' não encontrada. Disponíveis: {maskRegistry.GetAvailableIdsSummary()}");
+            return;
+        }
+
+        SpawnMaskPickup(maskDef);
+    }
+
+    private void SpawnMaskPickup(ZsMaskDefinition maskDef)
+    {
+        if (maskDef == null)
+        {
+            return;
+        }
+
+        if (maskDef.PickupPrefab == null)
+        {
+            PostSystemMessage($"Erro: máscara {maskDef.CanonicalId} não possui PickupPrefab configurado.");
+            return;
+        }
+
+        var player = ResolvePlayerAnimal();
+        var origin = player != null ? player.transform.position : Vector3.zero;
+        var forward = player != null ? Vector3.ProjectOnPlane(player.transform.forward, Vector3.up).normalized : Vector3.forward;
+        if (forward.sqrMagnitude < 0.001f) forward = Vector3.forward;
+
+        var desiredDist = itemSpawnDistance;
+        var chestOrigin = origin + Vector3.up * 1.1f;
+        if (Physics.Raycast(chestOrigin, forward, out var wallHit, desiredDist, spawnObstructionLayers, QueryTriggerInteraction.Ignore))
+        {
+            desiredDist = Mathf.Max(0.8f, wallHit.distance - 0.5f);
+        }
+
+        var spawnPos = origin + forward * desiredDist;
+        if (Physics.Raycast(spawnPos + Vector3.up * 3f, Vector3.down, out var groundHit, 10f, spawnObstructionLayers, QueryTriggerInteraction.Ignore))
+        {
+            spawnPos = groundHit.point + Vector3.up * 0.85f;
+        }
+        else
+        {
+            spawnPos.y = origin.y + 0.85f;
+        }
+
+        var spawned = Instantiate(maskDef.PickupPrefab, spawnPos, Quaternion.identity);
+        spawned.name = $"{maskDef.PickupPrefab.name} [{maskDef.CanonicalId}]";
+
+        var pickup = spawned.GetComponent<ZsMaskPickup>();
+        if (pickup != null && pickup.MaskDefinition == null)
+        {
+            pickup.Initialize(maskDef);
+        }
+
+        PostSystemMessage($"Máscara criada: {maskDef.CanonicalId} — {maskDef.DisplayName} (encoste para equipar ou use /mask equip {maskDef.CanonicalId}).");
     }
 
     private MAnimal ResolvePlayerAnimal()

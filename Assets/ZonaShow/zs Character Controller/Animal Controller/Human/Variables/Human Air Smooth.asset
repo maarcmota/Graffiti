@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: Human Air Smooth
   m_EditorClassIdentifier: 
   Description: Lerp Value for the Air movement
+  debug: 0
   value: 5

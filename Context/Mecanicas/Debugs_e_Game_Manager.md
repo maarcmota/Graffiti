@@ -39,7 +39,8 @@ Todos os comandos **exigem o prefixo `/` obrigatório** no início da mensagem (
 | `/ammo regular` | Restaura o arco para a **munição regular de paintball** penetrante (`50` torso / `100` cabeça + pintura PaintIn3D) | `Paint Ball Projectile.prefab` (`ZsPaintBallProjectile.cs`) |
 | `/hack health <valor>` | Ajusta a vida do jogador para o valor inteiro informado (ex.: `/hack health 200`) | `ZsPlayerCombatStatus.cs` |
 | `/enemy <ID>` | Invoca o inimigo correspondente na frente do jogador (use `/enemy list` para ver os IDs registrados, como `E01`) | `ZsEnemyRegistry.asset` (`ChatManager.cs`) |
-| `/item <ID>` | Invoca o item correspondente na frente do jogador (`I01` Arco PaintBall, `I02` Estilingue, `I03` / `E03` / `granada` Granada PaintBall; use `/item list` para listar) | `ZsItemRegistry.asset` (`ChatManager.cs`) |
+| `/item <ID>` | Invoca o item correspondente na frente do jogador (`I01` Arco PaintBall, `I02` Estilingue, `I03` Granada PaintBall; use `/item list` para listar) | `ZsItemRegistry.asset` (`ChatManager.cs`) |
+| `/mask <ID\|equip\|remove>` | Cria pickup da máscara (`/mask M01`), equipa direto (`/mask equip M01`), remove (`/mask remove`) ou lista (`/mask list`) | `ZsMaskRegistry.asset` / `ZsPlayerMaskController.cs` |
 
 > **Comportamento de persistência na sessão:** se o comando for executado antes de equipar o arco coletável (`Bow Collectable PaintBall`), o `ZsBowAmmoController` guarda o modo escolhido e aplica automaticamente assim que o arco for equipado.
 
@@ -89,7 +90,7 @@ Consolidado a partir de `Context/Backlog/Backlog.md` e `Context/Playtest Data Co
 ## 5. Checklist de Evolução (Debugs e Game Manager)
 
 - [x] Implementar chat de debug na cena jogável (`P_ZS_UI_Chat_01.prefab` + `ChatManager.cs`)
-- [x] Implementar hacks de munição e debug via chat (`/ammo flash`, `/ammo regular`, `/hack health <valor>`, `/enemy <ID>` e `/item <ID>` incluindo `I03`/`E03` Granada, exigindo prefixo `/`)
+- [x] Implementar hacks de munição e debug via chat (`/ammo flash`, `/ammo regular`, `/hack health <valor>`, `/enemy <ID>` e `/item <ID>` incluindo `I03` Granada, exigindo prefixo `/`)
 - [ ] Criar estrutura central de `GameManager` para gerenciar estado de missão, reinício limpo e pausa
 - [ ] Implementar aba/painel modular de cheats com checkboxes por grupo de função (ex.: colocar inimigos para dormir, alternar features via debug chat)
 - [ ] Implementar flags de debug para marcar features/itens como obtíveis ou já obtidos

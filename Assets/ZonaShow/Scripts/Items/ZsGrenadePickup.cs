@@ -10,7 +10,7 @@ namespace ZonaShow.Items
     [DisallowMultipleComponent]
     public sealed class ZsGrenadePickup : MonoBehaviour
     {
-        [Min(1)] [SerializeField] private int grenadeCount = 3;
+        [Min(1)] [SerializeField] private int grenadeCount = 1;
         [Min(0.5f)] [SerializeField] private float pickupRadius = 1.35f;
 
         private ZsPlayerGrenadeController cachedPlayer;

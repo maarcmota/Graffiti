@@ -159,6 +159,7 @@
 - [ ] Missão - Historia do automato + cinema, metropolis
 - [ ] Missão - Side quest - Carros abandonados, varias etapas, fonte de dinheiro para o jogador. Que pode trocar carros por niqueis || NÃO pode roubar carros.
 - [ ] Missão - Varios itens unicos contextuais as missoes ( analisador de reliquias )
+- [ ] Missão - Santos Dumont | Concluir a missão de Santos Dumont para desbloquear a habilidade de usar a asa-delta.
 - [ ] Cutscene - Motion|Fazer um personagem na cutscene de dialogo que seja 2D mas que pareça 3D
     Cutscene também narrada pelo Shotgun, em que se passaram os motion graphics.
 - [ ] Arte - Planejar 1 hora de cutscenes. Incluir no planejamento das missões.

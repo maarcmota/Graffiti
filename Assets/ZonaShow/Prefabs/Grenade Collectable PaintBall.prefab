@@ -142,7 +142,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13ecce8e99830704ba5685dbcb841b97, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZonaShow.Items.ZsGrenadePickup
-  grenadeCount: 3
+  grenadeCount: 1
   pickupRadius: 1.6
 --- !u!114 &5036042649651895010
 MonoBehaviour:

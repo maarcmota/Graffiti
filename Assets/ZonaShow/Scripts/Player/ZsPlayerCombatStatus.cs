@@ -40,6 +40,8 @@ namespace ZonaShow.Player
         private float shieldEndTime;
         private float shieldDurationTotal;
         private float detectionImmuneEndTime;
+        private float maskMaxHealthBonus;
+        private float maskIncomingDamageMultiplier = 1f;
         private Coroutine knockbackCoroutine;
 
         private GameObject shieldVisualGo;
@@ -167,6 +169,8 @@ namespace ZonaShow.Player
             }
             flatDir.Normalize();
 
+            var effectiveDamage = Mathf.Max(0f, damage * maskIncomingDamageMultiplier);
+
             // Apply damage via MDamageable when available so Malbers hit reactions & events fire cleanly.
             var targetStatID = healthStatID != null ? healthStatID : stat.ID;
             if (damageable != null && damageable.enabled && targetStatID != null)
@@ -175,15 +179,15 @@ namespace ZonaShow.Player
                 {
                     ID = targetStatID,
                     modify = StatOption.SubstractValue,
-                    MinValue = new ZsCharacterController.Scriptables.FloatReference(damage),
-                    MaxValue = new ZsCharacterController.Scriptables.FloatReference(damage),
+                    MinValue = new ZsCharacterController.Scriptables.FloatReference(effectiveDamage),
+                    MaxValue = new ZsCharacterController.Scriptables.FloatReference(effectiveDamage),
                     enable = new ZsCharacterController.Scriptables.BoolReference(true)
                 };
                 damageable.ReceiveDamage(flatDir, transform.position + Vector3.up, attacker, mod, false, null, false, null, false);
             }
             else
             {
-                stat.Modify(-Mathf.Abs(damage));
+                stat.Modify(-Mathf.Abs(effectiveDamage));
             }
 
             if (knockbackDistance > 0.01f)
@@ -223,6 +227,42 @@ namespace ZonaShow.Player
             }
         }
 
+        /// <summary>Applies or reverts passive health and damage-resistance modifiers from the equipped mask.</summary>
+        public void SetMaskPassives(float maxHealthBonus, float incomingDamageMultiplier)
+        {
+            maskIncomingDamageMultiplier = Mathf.Clamp(incomingDamageMultiplier, 0.1f, 5f);
+
+            var stat = GetHealthStat();
+            if (stat == null)
+            {
+                maskMaxHealthBonus = maxHealthBonus;
+                return;
+            }
+
+            var delta = maxHealthBonus - maskMaxHealthBonus;
+            maskMaxHealthBonus = maxHealthBonus;
+
+            if (Mathf.Abs(delta) < 0.001f)
+            {
+                return;
+            }
+
+            var newMax = Mathf.Max(1f, stat.MaxValue + delta);
+            stat.MaxValue = newMax;
+
+            if (!IsDead)
+            {
+                if (delta > 0f)
+                {
+                    stat.Value = Mathf.Min(newMax, stat.Value + delta);
+                }
+                else
+                {
+                    stat.Value = Mathf.Clamp(stat.Value, 1f, newMax);
+                }
+            }
+        }
+
         /// <summary>Sets player health from the '/hack health &lt;int&gt;' chat command.</summary>
         public void SetHealthHack(int newHealthValue)
         {
@@ -233,7 +273,7 @@ namespace ZonaShow.Player
             }
 
             var clamped = Mathf.Max(0, newHealthValue);
-            var targetMax = Mathf.Max(baseMaxHealth, clamped);
+            var targetMax = Mathf.Max(Mathf.Max(1f, baseMaxHealth + maskMaxHealthBonus), clamped);
 
             stat.IsImmune = false;
             stat.MaxValue = targetMax;

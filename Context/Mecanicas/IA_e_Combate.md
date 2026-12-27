@@ -71,7 +71,7 @@ O jogador possui um **Medidor de Nível de Ameaça** (exibido por 3 círculos/es
 | **Nível 0** | **Pacífico** (`0/3`, verde) | Sem arma equipada / arma guardada | Ignoram o jogador (não acumulam detecção e não atacam). Aproximar-se permite abrir **diálogo simples** (tela única com texto do inimigo e botão de interação). *Regra de desescalada:* se o inimigo já estiver em alerta, guardar a arma só restaura o estado pacífico depois que o jogador o **despistar** (detecção zerar). |
 | **Nível 1** | **Não Letal** (`1/3`, amarelo) | Estilingue (`I02`), Arco PaintBall (`I01`) com `ammo flash` | Detectam normalmente e atacam **corpo a corpo** (`ZsEnemyContactAttack`, `50` de dano + knockback de `5 m` + escudo de `1 s`). |
 | **Nível 2** | **Letal** (`2/3`, laranja) | Arco PaintBall (`I01`) com `ammo regular` | Inimigos com arma à distância passam a **atirar projéteis** (`50` de dano no jogador), mantendo ataque corpo a corpo se muito próximos. |
-| **Nível 3** | **Explosivo** (`3/3`, vermelho) | Granada (`I03`, aliases `E03` / `granada`) | Além dos ataques anteriores, inimigos passam também a **arremessar granadas/explosivos** contra o jogador. |
+| **Nível 3** | **Explosivo** (`3/3`, vermelho) | Granada (`I03`) | Além dos ataques anteriores, inimigos passam também a **arremessar granadas/explosivos** contra o jogador. |
 
 ### 3.1.2 Proteção Inicial de Spawn (`5 s`)
 
@@ -141,7 +141,7 @@ Todos os inimigos, chefes, câmeras e NPCs utilizam um **ID canônico** no forma
 | **Dano na cabeça (Headshot)** | `100` (`50 × 2.0` via `MDamageable` dedicado em `R_Head`; abate imediato) |
 | **Separação de hitboxes** | `CapsuleCollider` da raiz termina em `y = 1.48` (abaixo do pescoço), deixando o `CapsuleCollider` de `R_Head` exposto para acertos limpos na cabeça |
 | **Penetração da munição PaintBall** | `ZsPaintBallProjectile` atravessa qualquer número de inimigos em linha, aplicando dano 1 vez por inimigo (com prioridade para o maior multiplicador/headshot no mesmo passo) e segue até atingir e pintar o cenário atrás |
-| **Colisão física Jogador ↔ Inimigo** | Ignorada na matriz de física (`Animal [20] ↔ Enemy [23]`), permitindo ao jogador atravessar inimigos andando sem travar, mantendo a detecção de projéteis intacta via `LayerMask` |
+| **Colisão física Jogador ↔ Inimigo e Itens** | Ignorada na matriz de física (`Animal [20] ↔ Enemy [23]`, `Animal [20] ↔ Item [30]` e `Enemy [23] ↔ Item [30]`), permitindo atravessar inimigos e itens coletáveis sem travar, mantendo projéteis e coleta (`MPickUp`) funcionando |
 
 ### 4.2 Regras do Jogador, Ataque por Contato e Dificuldade
 
@@ -165,7 +165,7 @@ Todos os inimigos, chefes, câmeras e NPCs utilizam um **ID canônico** no forma
 | **Arco PaintBall — Munição `regular` (`I01`)** | Implementado | **Nível de Ameaça 2 (Letal).** Dispara `Paint Ball Projectile` penetrante: `50` de dano no torso, `100` na cabeça e pinta superfícies compatíveis com PaintIn3D |
 | **Arco PaintBall — Munição `flash` (`I01`)** | Implementado | **Nível de Ameaça 1 (Não Letal).** Dispara `P_ZS_VFX_FlashProjectile_01` (bomba de atordoamento): `0` de dano; ao impactar gera clarão em `18 m` que zera a detecção (`0%`) e cega a visão dos inimigos por `4 s` |
 | **Estilingue (`I02`)** | Implementado | **Nível de Ameaça 1 (Não Letal).** Ferramenta inicial silenciosa para distração e impactos leves |
-| **Granada PaintBall (`I03` / `E03`)** | Implementado | **Nível de Ameaça 3 (Explosivo).** Item equipável em esfera arremessável com **cozimento (*cooking*)** ao segurar o botão de ataque; explode usando o mesmo VFX de tinta do paintball + dano em área |
+| **Granada PaintBall (`I03`)** | Implementado | **Nível de Ameaça 3 (Explosivo).** Item equipável **de uso único** em esfera arremessável com o **mesmo sistema de mira e trajeto do arco** (`MDisplayTrajectory` + `Hit Point` `Cross.mat` + `Aim` via Botão Direito) e **cozimento (*cooking*)** ao segurar o Botão Esquerdo (sem animação de soco); explode usando o mesmo VFX de tinta do paintball + dano em área |
 | **Bomba de Pó Colorido (Granada de Fumaça)** | Planejado | Cria nuvem de pó/tinta que incapacita/distrai inimigos e mantém o jogador oculto dentro da nuvem |
 | **Pistola Tranquilizante** | Planejado | Arma não letal focada em colocar inimigos em estado dormindo (`zzz`) |
 | **Rifle Paint Ball / Bazooka de Tinta** | Planejado | Progressão de armas de tinta com maior alcance/área |

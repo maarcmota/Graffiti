@@ -30,6 +30,4 @@ MonoBehaviour:
     displayName: Granada PaintBall
     price: 0
     prefab: {fileID: 145466936333402978, guid: a7b7e25e67d659445ac4304335f130a5, type: 3}
-    extraAliases:
-    - e03
-    - granada
+    extraAliases: []

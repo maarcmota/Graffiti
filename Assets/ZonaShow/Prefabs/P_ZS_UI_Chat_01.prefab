@@ -1059,6 +1059,7 @@ MonoBehaviour:
   chatScrollRect: {fileID: 5978634281327353201}
   enemyRegistry: {fileID: 11400000, guid: b0a8948c043054f4ea25b1f1473be37a, type: 2}
   itemRegistry: {fileID: 11400000, guid: 58c4e80c3c583ed4dabc80968eee301f, type: 2}
+  maskRegistry: {fileID: 11400000, guid: df2452d35c678a24b9864134224f77f6, type: 2}
   enemySpawnDistance: 5
   itemSpawnDistance: 2.2
   spawnObstructionLayers:

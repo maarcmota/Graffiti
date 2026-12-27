@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2beb956366f32a479a85a64af02a3bf, type: 3}
+  m_Name: M01_PlaceholderSphere
+  m_EditorClassIdentifier: Assembly-CSharp::ZonaShow.Masks.ZsMaskDefinition
+  number: 1
+  id: M01
+  displayName: Esfera Placeholder
+  description: "M\xC3\xA1scara esf\xC3\xA9rica placeholder acoplada na cabe\xC3\xA7a do jogador."
+  price: 0
+  extraAliases:
+  - esfera
+  - sphere
+  - placeholder
+  - teste
+  equippedVisualPrefab: {fileID: 242198793655432872, guid: efc9bcbcbc5b8be4da76fbcf7f0ce13f, type: 3}
+  pickupPrefab: {fileID: 3836001458598082498, guid: b09ab1c51f6d29f48b6878345406e829, type: 3}
+  socketLocalPosition: {x: 0, y: 0, z: 0}
+  socketLocalEulerAngles: {x: 0, y: 0, z: 0}
+  socketLocalScale: {x: 1, y: 1, z: 1}
+  hidePlayerHair: 1
+  passives:
+    maxHealthBonus: 20
+    moveSpeedMultiplier: 1
+    incomingDamageMultiplier: 1
+    detectionRangeMultiplier: 1

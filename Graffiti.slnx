@@ -2,9 +2,9 @@
   <Project Path="PaintCore.csproj" />
   <Project Path="ZonaShow.ZsCharacterController.csproj" />
   <Project Path="MalbersAnimations.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
   <Project Path="PaintIn3D.csproj" />
   <Project Path="ZonaShow.ZsCharacterController.Editor.csproj" />
-  <Project Path="Assembly-CSharp.csproj" />
   <Project Path="CW.Common.csproj" />
   <Project Path="MalbersAnimations.Editor.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />

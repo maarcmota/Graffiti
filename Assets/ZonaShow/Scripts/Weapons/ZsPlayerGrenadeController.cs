@@ -1,44 +1,79 @@
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using ZonaShow.Player;
 using ZsCharacterController;
+using ZsCharacterController.Controller;
+using ZsCharacterController.Utilities;
+using ZsCharacterController.Weapons;
 
 namespace ZonaShow.Weapons
 {
     /// <summary>
-    /// Handles equipping, cooking (hold Left Mouse Button), and throwing the PaintBall Grenade (I03 / alias E03).
-    /// Equipping the grenade stows other weapons and raises the player's Threat Level to 3 (Explosive).
+    /// Handles equipping, aiming with the exact same MDisplayTrajectory + HitPoint + Aim system as the Bow,
+    /// cooking (hold Left Mouse Button), and throwing the single-use PaintBall Grenade (I03).
+    /// Suppresses unarmed Attack1 (punch) and Block animations while the grenade is equipped.
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class ZsPlayerGrenadeController : MonoBehaviour
+    public sealed class ZsPlayerGrenadeController : MonoBehaviour, IThrower
     {
         [Header("Grenade Prefab & Throwing")]
         [SerializeField] private GameObject thrownGrenadePrefab;
+        [SerializeField] private Transform throwOrigin;
         [Min(0.5f)] [SerializeField] private float fuseDuration = 3.0f;
-        [Min(2f)] [SerializeField] private float throwSpeed = 16f;
-        [SerializeField] private float upwardArcBoost = 3.2f;
-        [SerializeField] private bool infiniteGrenadesInPrototype = true;
+        [Min(2f)] [SerializeField] private float throwPower = 18f;
+        [SerializeField] private float aimUpwardAngle = 10f;
+        [SerializeField] private bool infiniteGrenadesInPrototype = false;
+
+        [Header("Trajectory (IThrower -> MDisplayTrajectory)")]
+        [SerializeField] private MDisplayTrajectory trajectoryDisplay;
+        [SerializeField] private LayerMask trajectoryHitLayers = ~((1 << 2) | (1 << 5) | (1 << 15) | (1 << 20) | (1 << 30));
+        [SerializeField] private QueryTriggerInteraction trajectoryTriggerInteraction = QueryTriggerInteraction.Ignore;
+        [Min(1f)] [SerializeField] private float aimTurnSpeed = 12f;
 
         [Header("Controls")]
         [SerializeField] private KeyCode toggleEquipKey = KeyCode.Alpha3;
         [SerializeField] private KeyCode alternateToggleKey = KeyCode.G;
 
+        private const int Attack1ModeId = 1;
+        private const int BlockModeId = 9;
+
+        private MAnimal animal;
         private MWeaponManager weaponManager;
+        private Aim playerAim;
         private ZsPlayerCombatStatus combatStatus;
         private Transform rightHandBone;
         private GameObject handVisualGo;
         private Material handVisualMat;
 
-        private bool hasGrenadeUnlocked;
         private int grenadeCount;
         private bool isGrenadeEquipped;
+        private bool isAiming;
         private bool isCooking;
         private float cookRemaining;
+        private bool predictionActive;
+        private bool aimActivatedByGrenade;
+        private bool modesSuppressed;
 
-        public bool HasGrenade => hasGrenadeUnlocked && (infiniteGrenadesInPrototype || grenadeCount > 0);
+        // IThrower implementation consumed directly by ZsCharacterController's MDisplayTrajectory.
+        public Vector3 Gravity => Physics.gravity;
+        public float AfterDistance { get; set; } = 0f;
+        public Vector3 AimOriginPos => GetThrowOrigin();
+        public Transform AimOrigin => throwOrigin != null ? throwOrigin : (rightHandBone != null ? rightHandBone : transform);
+        public Vector3 Velocity => ComputeThrowVelocity();
+        public Action<bool> Predict { get; set; }
+        public LayerMask Layer { get => trajectoryHitLayers; set => trajectoryHitLayers = value; }
+        public QueryTriggerInteraction TriggerInteraction { get => trajectoryTriggerInteraction; set => trajectoryTriggerInteraction = value; }
+        public GameObject Owner => gameObject;
+
+        public int GrenadeCount => grenadeCount;
+        public bool HasGrenade => infiniteGrenadesInPrototype || grenadeCount > 0;
         public bool IsGrenadeEquipped => isGrenadeEquipped;
+        public bool IsAiming => isAiming;
         public bool IsCooking => isCooking;
+        public bool IsTrajectoryVisible => trajectoryDisplay != null && trajectoryDisplay.ShowTrayectory;
+        public bool IsHitPointActive => trajectoryDisplay != null && trajectoryDisplay.HitPoint != null && trajectoryDisplay.HitPoint.activeInHierarchy;
         public float CookNormalizedRemaining => isCooking && fuseDuration > 0f
             ? Mathf.Clamp01(cookRemaining / fuseDuration)
             : 0f;
@@ -46,8 +81,11 @@ namespace ZonaShow.Weapons
 
         private void Awake()
         {
+            animal = GetComponent<MAnimal>();
             weaponManager = GetComponent<MWeaponManager>();
+            playerAim = GetComponent<Aim>();
             combatStatus = GetComponent<ZsPlayerCombatStatus>();
+            if (trajectoryDisplay == null) trajectoryDisplay = GetComponent<MDisplayTrajectory>();
 
             var anim = GetComponent<Animator>();
             if (anim != null && anim.isHuman)
@@ -71,6 +109,9 @@ namespace ZonaShow.Weapons
             {
                 weaponManager.OnEquipWeapon.RemoveListener(HandleOtherWeaponEquipped);
             }
+
+            SetPredictionAndAim(false);
+            SetUnarmedAttackModesSuppressed(false);
         }
 
         private void OnDestroy()
@@ -78,9 +119,26 @@ namespace ZonaShow.Weapons
             if (handVisualMat != null) Destroy(handVisualMat);
         }
 
-        public void GrantGrenades(int count = 3, bool autoEquip = true)
+        public void SetProjectile(GameObject newProjectile)
         {
-            hasGrenadeUnlocked = true;
+            thrownGrenadePrefab = newProjectile;
+        }
+
+        public void Fire()
+        {
+            if (isCooking)
+            {
+                ThrowCookedGrenade();
+            }
+            else if (isGrenadeEquipped && HasGrenade)
+            {
+                StartCooking();
+                ThrowCookedGrenade();
+            }
+        }
+
+        public void GrantGrenades(int count = 1, bool autoEquip = true)
+        {
             grenadeCount += Mathf.Max(1, count);
 
             if (autoEquip)
@@ -90,7 +148,8 @@ namespace ZonaShow.Weapons
 
             if (ChatManager.Singleton != null)
             {
-                ChatManager.Singleton.PostSystemMessage("Granada PaintBall (I03/E03) equipada! Segure Botão Esquerdo para cozinhar e solte para arremessar (3 ou G para guardar).");
+                ChatManager.Singleton.PostSystemMessage(
+                    $"Granada PaintBall (I03) equipada! Uso único (x{grenadeCount}). Botão Direito mira trajeto, Botão Esquerdo cozinha e solta para jogar (3 ou G guarda).");
             }
         }
 
@@ -101,26 +160,32 @@ namespace ZonaShow.Weapons
                 return;
             }
 
-            // Holster/store any currently equipped Malbers weapon so the grenade is cleanly active.
             if (weaponManager != null && weaponManager.WeaponIsActive)
             {
                 weaponManager.UnEquip_Fast();
             }
 
             isGrenadeEquipped = true;
+            isAiming = false;
             isCooking = false;
             cookRemaining = fuseDuration;
+
+            SetUnarmedAttackModesSuppressed(true);
             EnsureHandVisual();
             if (handVisualGo != null) handVisualGo.SetActive(true);
+            SetPredictionAndAim(false);
         }
 
         public void UnequipGrenade()
         {
             isGrenadeEquipped = false;
+            isAiming = false;
             isCooking = false;
             cookRemaining = fuseDuration;
 
             if (handVisualGo != null) handVisualGo.SetActive(false);
+            SetPredictionAndAim(false);
+            SetUnarmedAttackModesSuppressed(false);
         }
 
         private void HandleOtherWeaponEquipped(GameObject weaponObject)
@@ -141,6 +206,12 @@ namespace ZonaShow.Weapons
 
             if (IsTypingInChatOrUI())
             {
+                if (isAiming && !isCooking)
+                {
+                    isAiming = false;
+                    SetPredictionAndAim(false);
+                }
+
                 return;
             }
 
@@ -152,10 +223,22 @@ namespace ZonaShow.Weapons
 
             if (!isGrenadeEquipped)
             {
+                if (predictionActive || aimActivatedByGrenade)
+                {
+                    SetPredictionAndAim(false);
+                }
+
                 return;
             }
 
-            // Start cooking when Left Mouse Button is pressed.
+            // Keep unarmed Attack1/Block suppressed every frame while grenade is equipped so no punch plays.
+            if (!modesSuppressed)
+            {
+                SetUnarmedAttackModesSuppressed(true);
+            }
+
+            isAiming = IsAimButtonHeld();
+
             if (!isCooking && WasThrowButtonDown())
             {
                 StartCooking();
@@ -168,13 +251,33 @@ namespace ZonaShow.Weapons
 
                 if (cookRemaining <= 0f)
                 {
-                    // Cooked all the way down: explodes right in the player's hand!
                     DetonateInHand();
+                    return;
                 }
-                else if (WasThrowButtonUp())
+
+                if (WasThrowButtonUp())
                 {
                     ThrowCookedGrenade();
+                    return;
                 }
+            }
+
+            var wantPredict = isGrenadeEquipped && (isAiming || isCooking);
+            SetPredictionAndAim(wantPredict);
+
+            if (wantPredict)
+            {
+                AlignPlayerWithAimCamera();
+            }
+        }
+
+        public void SetAimingForTest(bool aiming)
+        {
+            isAiming = aiming && isGrenadeEquipped;
+            SetPredictionAndAim(isAiming || isCooking);
+            if (isAiming && trajectoryDisplay != null)
+            {
+                trajectoryDisplay.DisplayTrajectory(AimOriginPos, Velocity);
             }
         }
 
@@ -187,6 +290,7 @@ namespace ZonaShow.Weapons
 
             isCooking = true;
             cookRemaining = fuseDuration;
+            SetPredictionAndAim(true);
         }
 
         public GameObject ThrowCookedGrenade()
@@ -198,14 +302,14 @@ namespace ZonaShow.Weapons
 
             var remaining = Mathf.Max(0.05f, cookRemaining);
             isCooking = false;
-            ConsumeAmmoIfFinite();
+            ConsumeSingleUseGrenade();
 
             var spawnPos = GetThrowOrigin();
-            var throwDir = GetThrowDirection();
-            var velocity = throwDir * throwSpeed + Vector3.up * upwardArcBoost;
+            var velocity = ComputeThrowVelocity();
 
             var instance = SpawnGrenadeInstance(spawnPos, velocity, remaining);
             ResetHandColor();
+            SetPredictionAndAim(false);
 
             if (!HasGrenade)
             {
@@ -218,8 +322,9 @@ namespace ZonaShow.Weapons
         private void DetonateInHand()
         {
             isCooking = false;
-            ConsumeAmmoIfFinite();
+            ConsumeSingleUseGrenade();
             ResetHandColor();
+            SetPredictionAndAim(false);
 
             var pos = GetThrowOrigin();
             var instance = SpawnGrenadeInstance(pos, Vector3.zero, 0.01f);
@@ -231,6 +336,64 @@ namespace ZonaShow.Weapons
             if (!HasGrenade)
             {
                 UnequipGrenade();
+            }
+        }
+
+        private void ConsumeSingleUseGrenade()
+        {
+            if (!infiniteGrenadesInPrototype)
+            {
+                grenadeCount = Mathf.Max(0, grenadeCount - 1);
+            }
+        }
+
+        private void SetPredictionAndAim(bool active)
+        {
+            if (playerAim != null)
+            {
+                if (active && !aimActivatedByGrenade)
+                {
+                    aimActivatedByGrenade = true;
+                    playerAim.Active = true;
+                }
+                else if (!active && aimActivatedByGrenade)
+                {
+                    aimActivatedByGrenade = false;
+                    playerAim.Active = false;
+                }
+            }
+
+            if (predictionActive != active)
+            {
+                predictionActive = active;
+                Predict?.Invoke(active);
+            }
+        }
+
+        private void SetUnarmedAttackModesSuppressed(bool suppress)
+        {
+            if (animal == null)
+            {
+                return;
+            }
+
+            if (suppress)
+            {
+                animal.Mode_Disable(Attack1ModeId);
+                animal.Mode_Disable(BlockModeId);
+
+                if (animal.IsPlayingMode && (animal.ActiveModeID == Attack1ModeId || animal.ActiveModeID == BlockModeId))
+                {
+                    animal.Mode_Interrupt();
+                }
+
+                modesSuppressed = true;
+            }
+            else if (modesSuppressed)
+            {
+                animal.Mode_Enable(Attack1ModeId);
+                animal.Mode_Enable(BlockModeId);
+                modesSuppressed = false;
             }
         }
 
@@ -252,35 +415,64 @@ namespace ZonaShow.Weapons
             return go;
         }
 
-        private void ConsumeAmmoIfFinite()
-        {
-            if (!infiniteGrenadesInPrototype)
-            {
-                grenadeCount = Mathf.Max(0, grenadeCount - 1);
-            }
-        }
-
         private Vector3 GetThrowOrigin()
         {
+            if (throwOrigin != null)
+            {
+                return throwOrigin.position;
+            }
+
             if (rightHandBone != null)
             {
-                return rightHandBone.position + transform.forward * 0.35f;
+                return rightHandBone.position + transform.forward * 0.25f;
             }
 
-            return transform.position + Vector3.up * 1.45f + transform.forward * 0.55f;
+            return transform.position + Vector3.up * 1.45f + transform.forward * 0.45f;
         }
 
-        private Vector3 GetThrowDirection()
+        private Vector3 ComputeThrowVelocity()
         {
-            var cam = Camera.main;
-            if (cam != null)
+            var origin = GetThrowOrigin();
+            Vector3 dir;
+
+            if (playerAim != null && playerAim.Active && (playerAim.AimPoint - origin).sqrMagnitude > 0.25f)
             {
-                var dir = cam.transform.forward;
-                dir.y = Mathf.Clamp(dir.y, -0.35f, 0.65f);
-                return dir.normalized;
+                dir = (playerAim.AimPoint - origin).normalized;
+            }
+            else
+            {
+                var cam = Camera.main;
+                dir = cam != null ? cam.transform.forward : transform.forward;
             }
 
-            return transform.forward;
+            if (Mathf.Abs(aimUpwardAngle) > 0.01f)
+            {
+                var rightV = Vector3.Cross(dir, -Gravity);
+                if (rightV.sqrMagnitude > 0.001f)
+                {
+                    dir = Quaternion.AngleAxis(aimUpwardAngle, rightV.normalized) * dir;
+                }
+            }
+
+            return dir.normalized * throwPower;
+        }
+
+        private void AlignPlayerWithAimCamera()
+        {
+            var cam = Camera.main;
+            if (cam == null)
+            {
+                return;
+            }
+
+            var flatForward = Vector3.ProjectOnPlane(cam.transform.forward, Vector3.up);
+            if (flatForward.sqrMagnitude < 0.001f)
+            {
+                return;
+            }
+
+            var targetRot = Quaternion.LookRotation(flatForward.normalized, Vector3.up);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, aimTurnSpeed * Time.deltaTime);
         }
 
         private void EnsureHandVisual()
@@ -343,6 +535,13 @@ namespace ZonaShow.Weapons
 
             var kb = Keyboard.current;
             return kb != null && (kb.digit3Key.wasPressedThisFrame || kb.gKey.wasPressedThisFrame);
+        }
+
+        private static bool IsAimButtonHeld()
+        {
+            if (Input.GetMouseButton(1)) return true;
+            var mouse = Mouse.current;
+            return mouse != null && mouse.rightButton.isPressed;
         }
 
         private static bool WasThrowButtonDown()
